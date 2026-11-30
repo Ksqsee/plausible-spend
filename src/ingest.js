@@ -122,14 +122,17 @@ function clean(value, max = 200) {
   return s ? s.slice(0, max) : null
 }
 
-let sitesCache = { at: 0, sites: new Map() }
+let sitesCache = { at: 0, sites: new Map(), byHost: new Map() }
 
 async function loadSites(db) {
-  if (Date.now() - sitesCache.at < 60_000) return sitesCache.sites
+  if (Date.now() - sitesCache.at < 60_000) return sitesCache
   const { results } = await db.prepare('SELECT domain, hostnames FROM sites').all()
   const sites = new Map(results.map((s) => [s.domain, s.hostnames.split(',').map((h) => h.trim().toLowerCase())]))
-  sitesCache = { at: Date.now(), sites }
-  return sites
+  // every hostname belongs to exactly one site, so a page can also be matched by where it runs
+  const byHost = new Map()
+  for (const [domain, hosts] of sites) for (const h of hosts) if (h && !byHost.has(h)) byHost.set(h, domain)
+  sitesCache = { at: Date.now(), sites, byHost }
+  return sitesCache
 }
 
 export async function handleEvent(request, env) {
@@ -160,10 +163,13 @@ export async function handleEvent(request, env) {
     return new Response('Bad request', { status: 400, headers: corsHeaders })
   }
 
-  const site = clean(payload.d, 100)
-  const sites = await loadSites(env.DB)
-  const allowedHosts = sites.get(site)
   const hostname = url.hostname.toLowerCase()
+  const known = await loadSites(env.DB)
+  // The snippet names its site (data-domain). When a site moves to a new domain the old name can stay
+  // in the snippet: an unknown name is then resolved through the page's hostname instead.
+  let site = clean(payload.d, 100)
+  if (!known.sites.has(site) && known.byHost.has(hostname)) site = known.byHost.get(hostname)
+  const allowedHosts = known.sites.get(site)
   // Unknown sites and foreign hostnames (e.g. a site builder's editor preview) are dropped.
   if (!allowedHosts || !allowedHosts.includes(hostname)) return accepted()
   // a browser always names the page that sent the beacon; it has to be one of the site's own hosts
