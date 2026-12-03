@@ -6,7 +6,20 @@ import { localParts } from './ingest.js'
 
 const DEFAULT_WINDSOR_URL = 'https://connectors.windsor.ai'
 
+// A site can name several accounts, comma-separated (e.g. the old and the new Google Ads account
+// after a switch): each is fetched and the rows are returned together, so the history of the old
+// account stays while the new one adds to it.
 async function windsor(env, connector, fields, account, dateFrom, dateTo) {
+  const accounts = String(account || '').split(',').map((a) => a.trim()).filter(Boolean)
+  if (accounts.length > 1) {
+    const all = []
+    for (const one of accounts) all.push(...(await windsorOne(env, connector, fields, one, dateFrom, dateTo)))
+    return all
+  }
+  return windsorOne(env, connector, fields, account, dateFrom, dateTo)
+}
+
+async function windsorOne(env, connector, fields, account, dateFrom, dateTo) {
   const params = new URLSearchParams({
     api_key: env.WINDSOR_API_KEY,
     fields: fields.join(','),
