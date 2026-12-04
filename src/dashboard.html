@@ -624,6 +624,93 @@ td.m { color: var(--text-3); font-weight: 400; }
 .asp-grp > summary span { font-size: 13.5px; color: var(--sub); white-space: nowrap; }
 .asp-grp > summary::after { content: "+"; font-size: 20px; line-height: 1; color: var(--sub); }
 .asp-grp[open] > summary::after { content: "–"; }
+/* one list for keywords, search terms and landing pages */
+.kwx { border-top: 1px solid var(--hair); }
+.kwx .th, .kwx .tr { display: grid; grid-template-columns: minmax(0, 1fr) 104px 84px 84px 72px 178px; gap: 14px; align-items: center; padding: 11px 18px; }
+.kwx.nov .th, .kwx.nov .tr { grid-template-columns: minmax(0, 1fr) 104px 84px 84px 72px; }
+.kwx .th { font-size: 12.5px; color: var(--sub); border-bottom: 1px solid var(--soft); padding-top: 9px; padding-bottom: 9px; }
+.kwx .tr { border-bottom: 1px solid var(--soft); font-size: 14.5px; }
+.kwx .tr:last-child { border-bottom: 0; }
+.kwx .nm { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.kwx .l1 { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.kwx .l1 b { font-weight: 500; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kwx .l2 { font-size: 12.5px; color: var(--sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kwx .num { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+.kwx .num.z, .kwx .num b.z { color: var(--mut); font-weight: 400; }
+.kwx .num.g { color: var(--c-ok); font-weight: 600; }
+.kwx .clk { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+.kwx .clk i { display: block; height: 6px; flex: none; border-radius: 3px; background: var(--ink); opacity: .85; }
+.kwx .clk b { font-weight: 500; min-width: 22px; }
+.kwx .vd { display: flex; justify-content: flex-end; min-width: 0; }
+.kwx .th .vd { justify-content: flex-end; }
+.kwx .note { grid-column: 2 / -1; text-align: right; font-size: 13px; color: var(--sub); }
+.kwx .k-morebtn { margin: 8px 18px 12px; width: calc(100% - 36px); }
+@media (max-width: 900px) {
+  .kwx .th { display: none; }
+  .kwx .tr, .kwx.nov .tr { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px; padding: 14px; }
+  .kwx .nm { grid-column: 1 / -1; }
+  .kwx .pk { display: none; }
+  .kwx .num { text-align: left; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
+  .kwx .num::before { content: attr(data-l); font-size: 12px; font-weight: 400; color: var(--sub); }
+  .kwx .clk { justify-content: flex-start; }
+  .kwx .clk i { display: none; }
+  .kwx .tr .vd { grid-column: 1 / -1; justify-content: flex-start; }
+  .kwx .tr .vd:empty { display: none; }
+  .kwx .note { grid-column: 1 / -1; text-align: left; }
+  .kwx .l1 { flex-wrap: wrap; row-gap: 2px; }
+  .kwx .l1 b { white-space: normal; overflow-wrap: anywhere; }
+  .kwx .l2 { white-space: normal; }
+}
+/* Werbung tab */
+.adv { display: flex; flex-direction: column; gap: 18px; }
+.adv > .k-folds-h { margin-bottom: -6px; }
+.adv-card { background: var(--card); border: 1px solid var(--hair); border-radius: 18px; overflow: hidden; }
+.adv-h { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 22px 24px 16px; }
+.adv-h h2 { font: 600 20px/1.2 var(--display); letter-spacing: -.02em; margin: 0; color: var(--ink); }
+.adv-h p { margin: 6px 0 0; font-size: 14.5px; color: var(--sub); max-width: 60ch; }
+.adv-camps .th, .adv-camps .tr { display: grid; grid-template-columns: minmax(0, 1fr) 92px 72px 84px 108px 20px; gap: 16px; align-items: center; padding: 16px 24px; }
+.adv-camps .th { font-size: 12.5px; color: var(--sub); padding-top: 8px; padding-bottom: 8px; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--soft); }
+.adv-camps .tr { border-bottom: 1px solid var(--soft); color: inherit; text-decoration: none; }
+.adv-camps .tr:last-child { border-bottom: 0; }
+.adv-camps a.tr { cursor: pointer; transition: background .15s var(--ease); }
+.adv-camps a.tr:hover { background: var(--soft); }
+.adv-camps a.tr:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.adv-camps .nm { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.adv-camps .l1 { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; row-gap: 2px; }
+.adv-camps .l1 b { font: 600 16.5px/1.3 var(--display); letter-spacing: -.01em; color: var(--ink); }
+.adv-camps .l2 { font-size: 13.5px; color: var(--sub); }
+.adv-camps .l3 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12.5px; color: var(--sub); margin-top: 2px; }
+.adv-camps .l3 .w { color: var(--c-warn); font-weight: 600; } .adv-camps .l3 .r { color: var(--c-bad); font-weight: 600; }
+.adv-camps .shb { display: flex; width: 84px; height: 6px; border-radius: 3px; overflow: hidden; background: var(--soft); flex: none; }
+.adv-camps .shb i { display: block; height: 100%; }
+.adv-camps .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.adv-camps .num small { display: none; }
+.adv-camps .num b { font-weight: 500; font-size: 15.5px; color: var(--ink); }
+.adv-camps .num.z b { color: var(--mut); font-weight: 400; }
+.adv-camps .num.g b { color: var(--c-ok); font-weight: 600; }
+.adv-camps .asx-iss { justify-self: end; }
+.adv-camps .chev { width: 18px; height: 18px; color: var(--mut); }
+.adv-camps .tr.old .l1 b { color: var(--text-2); }
+.adv-foot { margin: 0; padding: 12px 24px 14px; font-size: 12.5px; color: var(--sub); border-top: 1px solid var(--soft); }
+.adv-fb { margin: 0 -2px; }
+.adv-fb .kwx { border-top: 0; }
+.adv-note { margin: 0 18px 10px; font-size: 14px; color: var(--sub); }
+.adv .asx-empty { padding: 28px 24px; }
+.asp-res { background: var(--card); border: 1px solid var(--hair); border-radius: 18px; padding: 20px 24px; margin-bottom: 18px; }
+.asp-res h2 { font: 600 17px/1.2 var(--display); margin: 0 0 12px; color: var(--ink); }
+@media (max-width: 900px) {
+  .adv-h { padding: 18px 16px 14px; }
+  .adv-camps .th { display: none; }
+  .adv-camps .tr { grid-template-columns: repeat(3, minmax(0, 1fr)) 20px; gap: 10px 12px; padding: 16px; border-top: 1px solid var(--soft); border-bottom: 0; }
+  .adv-camps .nm { grid-column: 1 / 4; }
+  .adv-camps .tr > .chev, .adv-camps .tr > span:last-child { grid-column: 4; grid-row: 1; justify-self: end; }
+  .adv-camps .num { text-align: left; display: flex; flex-direction: column; gap: 2px; }
+  .adv-camps .num small { display: block; font-size: 12px; color: var(--sub); }
+  .adv-camps .asx-iss { grid-column: 1 / -1; justify-self: start; }
+  .adv-camps .asx-iss.none { display: none; }
+  .adv-foot { padding: 12px 16px; }
+  .asp-res { padding: 16px; }
+}
 .asx-kwtab { border-top: 1px solid var(--hair); }
 .asx-kwtab .th, .asx-kwtab .tr { display: grid; grid-template-columns: minmax(0, 1fr) 120px 76px 76px; gap: 14px; align-items: center; padding: 10px 18px; }
 .asx-kwtab .th { font-size: 12.5px; color: var(--sub); border-bottom: 1px solid var(--soft); }
@@ -2262,10 +2349,6 @@ body { font-size: 14px; line-height: 1.5; }
       <svg class="i" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>
       <span class="lbl">Chancen</span><span class="badge-n" id="insCount"></span>
     </a>
-    <a class="nav" href="?view=adsetup" data-nav data-key="view:adsetup">
-      <svg class="i" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>
-      <span class="lbl">Anzeigen</span>
-    </a>
     <div class="stitle">Firmen</div>
     <div id="companies"></div>
     <div class="sfoot">
@@ -2613,12 +2696,17 @@ body { font-size: 14px; line-height: 1.5; }
     state.scope = !state.site && scope && (scope === 'all' || COMPANIES.some(function (c) { return 'company:' + c.id === scope })) ? scope : null
     var v = p.get('view')
     state.as = { co: p.get('co'), c: p.get('c'), ad: p.get('ad') }
+    // the former "Anzeigen" section now lives in each company's Werbung tab
+    if (v === 'adsetup') {
+      var oldCo = COMPANIES.filter(function (c) { return c.id === state.as.co })[0]
+      if (oldCo) { v = 'ads'; state.site = null; state.scope = 'company:' + oldCo.id } else v = null
+    }
     // the tools need one website: a company page opens them for its first site
     if (TOOL_VIEWS.indexOf(v) >= 0 && !state.site && state.scope && state.scope.indexOf('company:') === 0) {
       var co0 = COMPANIES.filter(function (c) { return 'company:' + c.id === state.scope })[0]
       if (co0 && co0.sites[0]) { state.site = co0.sites[0].domain; state.scope = null }
     }
-    state.view = v === 'insights' || v === 'account' || v === 'adsetup' || (v === 'tracking' && isAdmin()) || (TOOL_VIEWS.indexOf(v) >= 0 && state.site) || (SITE_VIEWS.indexOf(v) >= 0 && TOOL_VIEWS.indexOf(v) < 0 && (state.site || state.scope)) ? v : state.site || state.scope ? 'dash' : 'overview'
+    state.view = v === 'insights' || v === 'account' || (v === 'tracking' && isAdmin()) || (TOOL_VIEWS.indexOf(v) >= 0 && state.site) || (SITE_VIEWS.indexOf(v) >= 0 && TOOL_VIEWS.indexOf(v) < 0 && (state.site || state.scope)) ? v : state.site || state.scope ? 'dash' : 'overview'
     if (state.view === 'insights' && !state.site && !state.scope) state.scope = 'all'
     // a company login has nothing to compare: skip the overview and open its own dashboard
     if (state.view === 'overview' && !isAdmin() && COMPANIES.length === 1) {
@@ -2641,7 +2729,7 @@ body { font-size: 14px; line-height: 1.5; }
     if (period !== '30d') p.set('period', period)
     if (period === 'custom') { p.set('from', state.from || ''); p.set('to', state.to || '') }
     if (target.filters && target.filters.length) p.set('filters', JSON.stringify(target.filters))
-    if (target.view === 'adsetup' && target.as) { ['co', 'c', 'ad'].forEach(function (k) { if (target.as[k]) p.set(k, target.as[k]) }) }
+    if (target.view === 'ads' && target.as) { ['c', 'ad'].forEach(function (k) { if (target.as[k]) p.set(k, target.as[k]) }) }
     var s = p.toString()
     return s ? '?' + s : '/'
   }
@@ -2651,8 +2739,8 @@ body { font-size: 14px; line-height: 1.5; }
     render()
   }
   function saveUrl() {
-    var view = state.view === 'insights' || state.view === 'adsetup' || state.view === 'tracking' || state.view === 'account' || SITE_VIEWS.indexOf(state.view) >= 0 ? state.view : null
-    history.replaceState(null, '', urlFor({ view: view, site: state.site, scope: view === 'insights' && state.scope === 'all' ? null : state.scope, filters: state.filters, as: view === 'adsetup' ? state.as : null }))
+    var view = state.view === 'insights' || state.view === 'tracking' || state.view === 'account' || SITE_VIEWS.indexOf(state.view) >= 0 ? state.view : null
+    history.replaceState(null, '', urlFor({ view: view, site: state.site, scope: view === 'insights' && state.scope === 'all' ? null : state.scope, filters: state.filters, as: view === 'ads' ? state.as : null }))
   }
 
   document.addEventListener('click', function (e) {
@@ -2708,7 +2796,7 @@ body { font-size: 14px; line-height: 1.5; }
   }
   function markSidebar() {
     var co = companyOfState()
-    var key = state.view === 'insights' || state.view === 'adsetup' || state.view === 'tracking' || state.view === 'account' ? 'view:' + state.view : co ? 'company:' + co : state.view === 'overview' || state.scope === 'all' ? 'overview' : ''
+    var key = state.view === 'insights' || state.view === 'tracking' || state.view === 'account' ? 'view:' + state.view : co ? 'company:' + co : state.view === 'overview' || state.scope === 'all' ? 'overview' : ''
     Array.prototype.forEach.call(document.querySelectorAll('.side .nav[data-key]'), function (n) { n.classList.toggle('on', n.dataset.key === key) })
   }
   function closeMenu() { $('app').classList.remove('menu') }
@@ -2726,10 +2814,6 @@ body { font-size: 14px; line-height: 1.5; }
       title = 'Chancen'
       img = brandLogo()
       sub.append(document.createTextNode('Was sich verbessern lässt'))
-    } else if (state.view === 'adsetup') {
-      title = 'Anzeigen'
-      img = brandLogo()
-      sub.append(document.createTextNode('So sind die Google-Ads-Konten eingerichtet'))
     } else if (state.view === 'tracking') {
       title = 'Snippets'
       img = brandLogo()
@@ -2834,7 +2918,6 @@ body { font-size: 14px; line-height: 1.5; }
     view.classList.add('enter')
     if (state.view === 'overview') renderOverview(view)
     else if (state.view === 'insights') renderInsightsPage(view)
-    else if (state.view === 'adsetup') renderAdSetup(view)
     else if (state.view === 'tracking') renderTracking(view)
     else if (state.view === 'account') renderAccount(view)
     else if (state.view === 'heatmap') renderHeatmap(view)
@@ -2864,7 +2947,7 @@ body { font-size: 14px; line-height: 1.5; }
   }
   function tabAvailable(k) {
     var list = scopeSites().map(function (d) { return SITE_BY_DOMAIN[d] }).filter(Boolean)
-    if (k === 'ads') return list.some(function (s) { return s.ads_account })
+    if (k === 'ads') return list.some(function (s) { return s.ads_account || s.company_ads })
     return true
   }
   function renderTabs() {
@@ -3889,19 +3972,240 @@ body { font-size: 14px; line-height: 1.5; }
   }
 
   // ---------- tabs: advertising and Google ----------
+  // ---------- Werbung: one place per company for results, campaigns, keywords and setup ----------
+  // One list design for everything that is "a term with numbers": keywords, search terms, landing pages.
+  // rows: { text, tag, sub, clicks, cpc, spend, leads, verdict: [label, class], note }
+  function kwList(rows, o) {
+    o = o || {}
+    var box = el('div', 'kwx' + (o.verdict === false ? ' nov' : ''))
+    var th = el('div', 'th')
+    ;[[o.first || 'Keyword', ''], ['Klicks', 'num'], ['Preis/Klick', 'num pk'], ['Kosten', 'num'], ['Anfragen', 'num']].forEach(function (x) { th.append(el('span', x[1], x[0])) })
+    if (o.verdict !== false) th.append(el('span', 'vd', 'Bewertung'))
+    box.append(th)
+    var limit = o.limit || 10, all = false
+    var max = Math.max.apply(null, rows.map(function (r) { return r.clicks || 0 }).concat([1]))
+    function paint() {
+      Array.prototype.slice.call(box.querySelectorAll('.tr, .k-morebtn')).forEach(function (n) { n.remove() })
+      ;(all ? rows : rows.slice(0, limit)).forEach(function (r) {
+        var tr = el('div', 'tr')
+        var nm = el('span', 'nm')
+        var l1 = el('span', 'l1'); l1.append(el('b', null, r.text)); if (r.tag) l1.append(el('span', 'asx-mt', r.tag))
+        nm.append(l1); if (r.sub) nm.append(el('span', 'l2', r.sub))
+        tr.append(nm)
+        if (r.note) tr.append(el('span', 'note', r.note))
+        else {
+          var ck = el('span', 'num clk'); if (r.clicks) { var bar = el('i'); bar.style.width = Math.max(3, Math.round((r.clicks / max) * 52)) + 'px'; ck.append(bar) }
+          ck.append(el('b', r.clicks ? null : 'z', nf.format(r.clicks || 0)))
+          var c3 = el('span', 'num' + (r.spend ? '' : ' z'), r.spend ? money.format(r.spend) : '0 €')
+          var c4 = el('span', 'num' + (r.leads ? ' g' : ' z'), r.leads ? nf.format(Math.round(r.leads * 10) / 10) : '0')
+          ck.dataset.l = 'Klicks'; c3.dataset.l = 'Kosten'; c4.dataset.l = 'Anfragen'
+          tr.append(ck, el('span', 'num pk' + (r.clicks ? '' : ' z'), r.clicks ? money.format(r.spend / r.clicks) : '–'), c3, c4)
+          if (o.verdict !== false) { var vd = el('span', 'vd'); if (r.verdict) vd.append(verdictChip(r.verdict)); tr.append(vd) }
+        }
+        box.append(tr)
+      })
+      if (rows.length > limit) {
+        var b = el('button', 'k-morebtn', all ? 'Weniger anzeigen' : 'Alle ' + rows.length + ' anzeigen'); b.type = 'button'
+        b.onclick = function () { all = !all; paint() }
+        box.append(b)
+      }
+    }
+    paint()
+    return box
+  }
+  function adsCompanyId() {
+    if (state.site && SITE_BY_DOMAIN[state.site]) return SITE_BY_DOMAIN[state.site].company
+    return state.scope && state.scope.indexOf('company:') === 0 ? state.scope.slice(8) : null
+  }
+  function adsLoadSetup() {
+    return (adSetupCache ? Promise.resolve(adSetupCache) : api('ad-setup').then(function (d) { adSetupCache = d; return d })).catch(function () { return null })
+  }
+  function adsLoadDeep() {
+    var key = qs()
+    return adsCache && adsCache.key === key ? Promise.resolve(adsCache.data) : api('ads-deep').then(function (d) { adsCache = { key: key, data: d }; return d })
+  }
+  function adsKwRows(list, multi) {
+    return list.map(function (k) {
+      return { text: k.keyword, tag: AS_MATCH[k.match_type] || '', sub: multi ? asShort(k.campaign) + ' › ' + k.ad_group : k.ad_group,
+        clicks: k.clicks, spend: k.spend, leads: k.site_leads !== null && k.site_leads !== undefined ? k.site_leads : k.conversions, verdict: keywordVerdict(k) }
+    })
+  }
+  function adsTermRows(list) {
+    return list.map(function (r) {
+      return { text: r.term, sub: r.is_keyword ? 'ist ein Keyword' : r.status === 'EXCLUDED' ? 'ausgeschlossen' : 'kein eigenes Keyword',
+        clicks: r.clicks, spend: r.spend, leads: r.conversions, verdict: termVerdict(r) }
+    })
+  }
   function renderAdsTab(view) {
+    var token = renderToken, as = state.as || {}, coId = adsCompanyId()
+    if (as.c && coId) return renderAdsCampaign(view, coId, as)
     siteSwitch(view, true)
     var setHero = hero(view)
-    var s = el('section', 'card panel wide k-solo'); s.id = 'ads'
-    view.append(s)
+    var wrap = el('div', 'asx adv'); view.append(wrap)
+    var top = el('section', 'card panel wide k-solo'); top.id = 'ads'
+    var sk = skeletonRows(4); top.append(sk)
+    var campCard = el('section', 'adv-card')
+    wrap.append(top, campCard)
+    var more = folds(wrap)
+    Promise.all([api('ads'), adsLoadDeep(), adsLoadSetup(), api('summary').catch(function () { return null })]).then(function (res) {
+      if (token !== renderToken) return
+      var d = res[0], x = res[1], setup = res[2], sum = res[3]
+      var co = setup && coId ? setup.companies.filter(function (c) { return c.id === coId && c.setup })[0] : null
+      var t = d.totals, has = d.results.length > 0
+      var results = t.leads || 0, fromGoogle = false
+      if (!results && t.conversions) { results = t.conversions; fromGoogle = true }
+      sk.remove()
+      // 1. what the money did
+      var fromAds = sum ? (sum.sources || []).filter(function (r) { return r.source === 'Google Ads' }).reduce(function (a, r) { return a + r.n }, 0) : 0
+      if (has) {
+        setHero(money0.format(t.spend) + ' für Google-Anzeigen',
+          plural(t.clicks, ['Klick', 'Klicks']) + ', daraus ' + plural(fromAds || Math.round(results), ['Anfrage', 'Anfragen']) + (fromAds ? ' über die Website.' : fromGoogle ? ' laut Google.' : '.'))
+        top.append(adsSummary(t, results, fromGoogle, d.tracking_since))
+        var kpis = el('div', 'kpis')
+        kpis.append(
+          kpi('Ausgegeben', money.format(t.spend), 'für ' + plural(t.clicks, ['Klick', 'Klicks'])),
+          kpi('Preis pro Klick', t.clicks ? money.format(t.spend / t.clicks) : '–', t.impressions ? nf.format(t.impressions) + '× gezeigt, ' + pct.format((t.clicks / t.impressions) * 100) + ' % geklickt' : ''),
+          kpi('Anfragen', nf.format(results), fromGoogle ? 'laut Google (Website zählt noch keine)' : 'Google zählt ' + nf.format(t.conversions) + ' Conversions'),
+          kpi('Preis pro Anfrage', results ? money.format(leadSpend(t, fromGoogle) / results) : '–', results ? (leadSpend(t, fromGoogle) < t.spend ? 'Ausgaben seit Messbeginn ÷ Anfragen' : 'Ausgaben ÷ Anfragen') : 'erst mit der ersten Anfrage')
+        )
+        top.append(kpis)
+      } else {
+        setHero('Noch keine Klicks auf Anzeigen', co ? 'Im gewählten Zeitraum gab es keine Ausgaben. Unten steht, wie die Kampagnen eingerichtet sind.' : 'Im gewählten Zeitraum gab es keine Ausgaben.')
+        top.remove()
+      }
+      // 2. campaigns: results and setup in one row, one tap to the details
+      var shareBy = {}; x.share.forEach(function (r) { shareBy[r.campaign] = r })
+      var perfBy = {}; d.results.forEach(function (r) { perfBy[r.campaign] = r })
+      var checks = co ? asChecks(co) : {}
+      var rows = []
+      if (co) co.setup.campaigns.forEach(function (c) { rows.push({ c: c, p: perfBy[c.name] || null, sh: shareBy[c.name] || null, open: asOpen(checks[c.name]) }) })
+      d.results.forEach(function (r) { if (!co || !co.setup.campaigns.some(function (c) { return c.name === r.campaign })) rows.push({ c: null, p: r, sh: shareBy[r.campaign] || null, open: [] }) })
+      var rank = function (r) { return (r.c && r.c.status === 'ENABLED' ? 2 : r.p && r.p.clicks ? 1 : 0) }
+      rows.sort(function (a, b) { return rank(b) - rank(a) || ((b.p && b.p.spend) || 0) - ((a.p && a.p.spend) || 0) })
+      if (rows.length) {
+        var hd = el('div', 'adv-h')
+        var on = rows.filter(function (r) { return r.c && r.c.status === 'ENABLED' }).length
+        var ht = el('div'); ht.append(el('h2', null, 'Kampagnen'), el('p', null, on ? plural(on, ['läuft', 'laufen']) + ' gerade' + (rows.length - on ? ', ' + (rows.length - on) + ' ' + (rows.length - on === 1 ? 'ist' : 'sind') + ' pausiert oder beendet' : '') + '. Antippen für Anzeigen, Keywords und Einstellungen.' : 'Im Moment läuft keine Kampagne.'))
+        hd.append(ht)
+        if (isAdmin() && co) {
+          var rf = el('button', 'asx-refresh'); rf.type = 'button'; rf.title = 'Einrichtung neu aus Google Ads laden'
+          rf.append(html('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg>'), el('span', null, 'Aktualisieren'))
+          rf.onclick = function () { rf.disabled = true; rf.lastChild.textContent = 'Lädt …'; fetch('/api/ad-setup/refresh?company=' + encodeURIComponent(co.id), { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin' }).then(function () { adSetupCache = null; render(true) }).catch(function () { rf.disabled = false; rf.lastChild.textContent = 'Nochmal versuchen' }) }
+          hd.append(rf)
+        }
+        var list = el('div', 'adv-camps')
+        var th = el('div', 'th'); ;[['Kampagne', ''], ['Kosten', 'num'], ['Klicks', 'num'], ['Anfragen', 'num'], ['', ''], ['', '']].forEach(function (h) { th.append(el('span', h[1], h[0])) })
+        list.append(th)
+        rows.forEach(function (r) {
+          var name = r.c ? r.c.name : r.p.campaign
+          var row = r.c ? asLink({ co: co.id, c: r.c.id }, 'tr') : el('div', 'tr old')
+          var nm = el('span', 'nm')
+          var l1 = el('span', 'l1'); l1.append(el('b', null, asShort(name)), r.c ? asStatus(r.c.status) : el('span', 'asx-st off', 'Früheres Konto'))
+          nm.append(l1)
+          if (r.c) nm.append(el('span', 'l2', asEuro(r.c.budget) + ' pro Tag' + (r.c.ceiling ? ' · höchstens ' + asEuro(r.c.ceiling) + ' pro Klick' : '') + ' · ' + asGeoShort(r.c)))
+          var sh = r.sh
+          if (sh && sh.impression_share !== null && sh.impression_share !== undefined) {
+            var shown = Math.round(sh.impression_share * 100), lb = Math.round((sh.lost_budget || 0) * 100), lr = Math.round((sh.lost_rank || 0) * 100)
+            var l3 = el('span', 'l3'), bar = el('span', 'shb')
+            ;[[shown, 'var(--ink)'], [lb, 'var(--c-warn)'], [lr, 'color-mix(in srgb, var(--c-bad) 55%, transparent)']].forEach(function (pp) { var i = el('i'); i.style.width = pp[0] + '%'; i.style.background = pp[1]; bar.append(i) })
+            l3.append(bar, el('span', null, 'Bei ' + shown + ' % der Suchen gezeigt'))
+            if (lb >= 15) l3.append(el('span', 'w', lb + ' % verpasst: Budget leer'))
+            else if (lr >= 30) l3.append(el('span', 'r', lr + ' % verpasst: Gebot zu niedrig'))
+            nm.append(l3)
+          }
+          var p = r.p
+          var cell = function (label, v, zero, cls) { var c2 = el('span', 'num' + (zero ? ' z' : '') + (cls ? ' ' + cls : '')); c2.append(el('small', null, label), el('b', null, v)); return c2 }
+          var leads = p ? (p.leads !== null && p.leads !== undefined ? p.leads : p.conversions) : 0
+          row.append(nm, cell('Kosten', p ? money.format(p.spend) : '0 €', !p || !p.spend), cell('Klicks', nf.format(p ? p.clicks : 0), !p || !p.clicks), cell('Anfragen', nf.format(Math.round(leads || 0)), !leads, leads ? 'g' : ''))
+          row.append(r.open.length ? asIssues(r.open.length, r.open.some(function (o) { return o.level === 'bad' })) : el('span', 'asx-iss none', ''))
+          row.append(r.c ? html('<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>') : el('span'))
+          list.append(row)
+        })
+        campCard.append(hd, list)
+        if (co && co.fetched_ts) campCard.append(el('p', 'adv-foot', 'Einrichtung: Stand ' + new Date(co.fetched_ts).toLocaleString('de-DE', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' · Konto ' + co.account))
+      } else campCard.append(asEmpty('Für diese Auswahl gibt es keine Google-Anzeigen.'))
+      // 3. everything else, one question each
+      var pad = function (node) { var b = el('div', 'adv-fb'); b.append(node); return b }
+      var multi = rows.length > 1
+      var kws = x.keywords.filter(function (k) { return k.clicks > 0 || k.impressions > 0 })
+      if (kws.length) {
+        var clicked = kws.filter(function (k) { return k.clicks > 0 })
+        var best = clicked.slice().sort(function (a, b) { return b.clicks - a.clicks })[0]
+        more.append(fold(pad(kwList(adsKwRows(kws.slice().sort(function (a, b) { return b.clicks - a.clicks || b.spend - a.spend }), multi))), 'adv-kw', 'Welche Keywords bringen Klicks?',
+          clicked.length ? plural(clicked.length, ['Keyword', 'Keywords']) + ' mit Klicks, die meisten über „' + best.keyword + '“ (' + best.clicks + ')' : 'Noch kein Keyword wurde angeklickt', true))
+      }
+      if (x.search_terms.length) {
+        var tn = el('div'); tn.append(el('p', 'adv-note', 'Das haben Menschen wirklich bei Google eingegeben, bevor sie auf eine Anzeige geklickt haben.'), kwList(adsTermRows(x.search_terms), { first: 'Gesucht wurde' }))
+        more.append(fold(pad(tn), 'adv-terms', 'Was haben die Leute wirklich gesucht?', plural(x.search_terms.length, ['Suchbegriff', 'Suchbegriffe']) + ', am häufigsten „' + x.search_terms.slice().sort(function (a, b) { return b.clicks - a.clicks })[0].term + '“'))
+      }
+      if (x.segments.hour.length || x.segments.device.length) {
+        var tm = el('div'); adsTiming(tm, x)
+        var dev = x.segments.device.slice().sort(function (a, b) { return b.clicks - a.clicks })[0]
+        var hr = x.segments.hour.slice().sort(function (a, b) { return b.clicks - a.clicks })[0]
+        more.append(fold(pad(tm), 'adv-time', 'Wann und auf welchem Gerät wird geklickt?', [hr ? 'Am meisten um ' + hr.key + ' Uhr' : '', dev ? 'meist am ' + (DEVICE_NAMES[dev.key] || dev.key) : ''].filter(Boolean).join(', ')))
+      }
+      if (x.segments.url.length) {
+        var un = el('div'); un.append(kwList(x.segments.url.map(function (r) {
+          return { text: r.key.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') || '/', clicks: r.clicks, spend: r.spend, leads: r.conversions,
+            verdict: r.conversions ? ['Bringt Anfragen', 'good'] : r.spend >= 20 ? ['Kostet ohne Ergebnis', 'bad'] : ['Noch zu wenig Daten', 'muted'] }
+        }), { first: 'Seite' }))
+        more.append(fold(pad(un), 'adv-urls', 'Auf welchen Seiten landen die Klicks?', plural(x.segments.url.length, ['Zielseite', 'Zielseiten'])))
+      }
+      if (co) {
+        var recs = asRecs(co, asModel(co))
+        if (recs) more.append(fold(pad(recs), 'adv-recs', 'Welche Suchbegriffe fehlen noch?', 'Vorschläge für neue Keywords und Ausschlüsse aus den bisherigen Daten'))
+      }
+      if (!more.children.length && more.previousElementSibling) { more.previousElementSibling.remove(); more.remove() }
+    }).catch(function (e) { console.error(e); if (token === renderToken) { sk.remove(); top.replaceChildren(el('div', 'empty', 'Fehler beim Laden')) } })
+  }
+  // hours and devices
+  function adsTiming(box, x) {
+    var hours = {}
+    x.segments.hour.forEach(function (h) { hours[Number(h.key)] = h })
+    var maxS = Math.max.apply(null, x.segments.hour.map(function (h) { return h.spend }).concat([1]))
+    var hb = el('div', 'hours'), hl = el('div', 'hlab')
+    for (var i = 0; i < 24; i++) {
+      var h = hours[i] || { spend: 0, clicks: 0, conversions: 0 }
+      var bar2 = el('div', (h.conversions ? 'cv' : '') + (i < 7 || i > 20 ? ' off' : ''))
+      bar2.style.height = Math.max(h.spend ? 3 : 0, (h.spend / maxS) * 100) + '%'
+      bar2.title = String(i).padStart(2, '0') + ' Uhr: ' + money.format(h.spend) + ', ' + nf.format(h.clicks) + ' Klicks, ' + pct.format(h.conversions) + ' Anfragen'
+      hb.append(bar2)
+      hl.append(el('span', null, i))
+    }
+    box.append(el('div', 'sub-h', 'Wann das Geld ausgegeben wird'), hb, hl)
+    var lg2 = el('div', 'legend')
+    ;[['var(--ink-soft)', 'Ausgaben'], ['var(--ink)', 'Stunde mit Anfrage']].forEach(function (l) { var s2 = el('span'), ii = el('i'); ii.style.background = l[0]; s2.append(ii, document.createTextNode(l[1])); lg2.append(s2) })
+    box.append(lg2)
+    box.append(el('div', 'sub-h', 'Auf welchen Geräten'))
+    var anyConv = x.segments.device.some(function (r) { return r.conversions > 0 })
+    box.append(richTable(['Gerät', 'Klicks', 'Ausgegeben', 'Anfragen'].concat(anyConv ? ['Preis pro Anfrage'] : []), x.segments.device.map(function (r) {
+      var row = [DEVICE_NAMES[r.key] || r.key, nf.format(r.clicks), money.format(r.spend), r.conversions ? nf.format(r.conversions) : { text: '0', muted: true }]
+      if (anyConv) row.push(r.conversions ? money.format(r.spend / r.conversions) : { text: '', muted: true })
+      return row
+    })))
+  }
+  // one campaign, or one of its ads, inside the company's Werbung tab
+  function renderAdsCampaign(view, coId, as) {
     var token = renderToken
-    api('summary').then(function (d) {
-      if (token !== renderToken || !d.ads) return
-      var fromAds = (d.sources || []).filter(function (x) { return x.source === 'Google Ads' }).reduce(function (a, x) { return a + x.n }, 0)
-      setHero(money0.format(d.ads.spend) + ' für Google-Anzeigen',
-        plural(d.ads.clicks, ['Klick', 'Klicks']) + ', daraus ' + plural(fromAds, ['Anfrage', 'Anfragen']) + ' über die Website' + (fromAds && d.ads.spend_tracked ? ', also ' + money0.format(d.ads.spend_tracked / fromAds) + ' pro Anfrage seit Messbeginn' : '') + '.')
-    }).catch(function () {})
-    Promise.resolve(renderAds()).then(function () { if (!s.children.length || s.querySelector(':scope > .empty')) s.replaceChildren(el('p', 'k-muted', 'Für diese Auswahl gibt es keine Google-Anzeigen.')) })
+    var wrap = el('div', 'asx'); view.append(wrap)
+    var sk = el('div'); sk.append(skeletonRows(6)); wrap.append(sk)
+    Promise.all([adsLoadSetup(), api('ads').catch(function () { return { results: [] } }), adsLoadDeep().catch(function () { return { keywords: [], search_terms: [], share: [] } })]).then(function (res) {
+      if (token !== renderToken) return
+      sk.remove()
+      var co = res[0] ? res[0].companies.filter(function (c) { return c.id === coId && c.setup })[0] : null
+      var camp = co && co.setup.campaigns.filter(function (c) { return c.id === as.c })[0]
+      if (!camp) { wrap.append(asCrumbs([['Werbung', { co: coId }], ['Kampagne']]), asEmpty('Diese Kampagne gibt es nicht mehr.')); return }
+      var page = el('div', 'asp'); wrap.append(page)
+      var mm = asModel(co)
+      if (as.ad) { var pr = as.ad.split('-').map(Number); asAdPage(page, co, camp, mm, pr[0], pr[1]); return }
+      var perf = {
+        row: res[1].results.filter(function (r) { return r.campaign === camp.name })[0] || null,
+        share: res[2].share.filter(function (r) { return r.campaign === camp.name })[0] || null,
+        keywords: res[2].keywords.filter(function (k) { return k.campaign === camp.name }),
+        terms: res[2].search_terms.filter(function (r) { return r.campaign === camp.name })
+      }
+      asCampaignPage(page, co, camp, mm, asChecks(co)[camp.name] || [], perf)
+    }).catch(function (e) { console.error(e); if (token === renderToken) { sk.remove(); wrap.append(asEmpty('Die Kampagne konnte nicht geladen werden.')) } })
   }
   // ---------- Verlauf: clicks per day, week or month, how the chain works, keywords over time ----------
   var TREND_UNITS = [['day', 'Tag'], ['week', 'Woche'], ['month', 'Monat']]
@@ -4453,7 +4757,7 @@ body { font-size: 14px; line-height: 1.5; }
   }
   function asOpen(list) { return (list || []).filter(function (x) { return !x.ok }) }
   function asStatus(s) { var x = AS_STATUS[s] || [s || '–', '']; return el('span', 'asx-st ' + x[1], x[0]) }
-  function asLink(as, cls, text) { var a = el('a', cls, text); a.href = urlFor({ view: 'adsetup', as: as }); a.dataset.nav = ''; return a }
+  function asLink(as, cls, text) { var a = el('a', cls, text); a.href = urlFor({ view: 'ads', scope: 'company:' + as.co, as: { c: as.c, ad: as.ad } }); a.dataset.nav = ''; return a }
   function asCrumbs(parts) {
     var nav = el('nav', 'asp-crumbs'); nav.setAttribute('aria-label', 'Pfad')
     parts.forEach(function (p, i) { if (i) nav.append(el('span', 'sep', '/')); nav.append(p[1] ? asLink(p[1], null, p[0]) : el('span', 'cur', p[0])) })
@@ -4516,51 +4820,6 @@ body { font-size: 14px; line-height: 1.5; }
   }
   function asKwText(k, match) { var s = el('span', 'asx-kwt'); s.append(el('span', 'tx', k), el('span', 'asx-mt', AS_MATCH[match] || match)); s.title = AS_MATCH_HELP[match] || ''; return s }
   function asNeg(text, match) { var c = el('span', 'asx-neg'); c.append(el('i', null, '⊘'), document.createTextNode(text)); c.title = 'Ausgeschlossen · ' + (AS_MATCH[match] || match); return c }
-  // ---------- overview ----------
-  function asCompany(co, checks, onlyIssues) {
-    var m = asModel(co)
-    var camps = co.setup.campaigns.filter(function (c) { return !onlyIssues || asOpen(checks[c.name]).length })
-    if (!camps.length) return null
-    var sec = el('section', 'asx-co')
-    var meta = COMPANIES.filter(function (x) { return x.id === co.id })[0]
-    var hd = el('header', 'asx-coh')
-    if (meta) hd.append(companyLogo(meta, 'lg'))
-    var tt = el('div', 'tt'); tt.append(el('h3', null, co.name), el('div', 'sub', 'Konto ' + co.account + (co.fetched_ts ? ' · Stand ' + new Date(co.fetched_ts).toLocaleString('de-DE', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '')))
-    hd.append(tt)
-    var all = co.setup.campaigns
-    var budget = all.reduce(function (a, c) { return a + c.budget }, 0)
-    var lo = 0, hi = 0, any = false
-    all.forEach(function (c) { var r = asRange(c, m); if (r) { any = true; lo += r[0]; hi += r[1] } })
-    var mini = el('dl', 'asx-mini')
-    var mk = function (l, v, s) { var d = el('div'); d.append(el('dt', null, l), el('dd', null, v)); if (s) d.append(el('dd', 's', s)); mini.append(d) }
-    mk('Budget', asEuro(budget) + ' pro Tag', '≈ ' + asEuro(Math.round(budget * 30.4)) + ' im Monat')
-    if (any) mk('Erwartet', lo + '–' + hi + ' Klicks pro Tag', 'bei bisher Ø ' + money.format(m.cpc) + ' pro Klick')
-    if (m.totals) mk('Bisher (90 Tage)', nf.format(m.totals.clicks) + ' Klicks', money.format(m.totals.spend) + ' · ' + nf.format(Math.round(m.totals.conversions)) + ' Anfragen')
-    hd.append(mini)
-    sec.append(hd)
-    var tbl = el('div', 'asx-camps')
-    var th = el('div', 'th')
-    ;[['Kampagne', ''], ['Budget', 'num'], ['Gebiet', ''], ['Klicks pro Tag', 'num'], ['Hinweise', ''], ['', '']].forEach(function (x) { th.append(el('span', x[1], x[0])) })
-    tbl.append(th)
-    camps.forEach(function (c) {
-      var open = asOpen(checks[c.name])
-      var bad = open.some(function (x) { return x.level === 'bad' })
-      var row = asLink({ co: co.id, c: c.id }, 'tr')
-      var kws = c.groups.reduce(function (a, g) { return a + g.keywords.length }, 0)
-      var nm = el('span', 'nm')
-      var l1 = el('span', 'l1'); l1.append(el('b', null, asShort(c.name)), asStatus(c.status))
-      nm.append(l1, el('span', 'l2', (c.ceiling ? 'max. ' + asEuro(c.ceiling) + ' pro Klick · ' : '') + plural(kws, ['Keyword', 'Keywords']) + ' · ' + plural(c.groups.length, ['Gruppe', 'Gruppen'])))
-      var r = asRange(c, m)
-      var bud = el('span', 'num bud'); bud.append(el('b', null, asEuro(c.budget)), el('small', null, ' / Tag'))
-      row.append(nm, bud, el('span', 'geo', asGeoShort(c)), el('span', 'num', asRangeText(r)), asIssues(open.length, bad),
-        html('<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>'))
-      tbl.append(row)
-    })
-    sec.append(tbl)
-    var recs = asRecs(co, m)
-    if (recs) sec.append(recs)
-    return sec
-  }
   function asRecs(co, m) {
     var groups = [['ideas', 'Neue Keywords', m.ideas], ['waste', 'Ausschließen', m.waste], ['organic', 'Aus der Google-Suche', m.organic]].filter(function (g) { return g[2].length })
     if (!groups.length) return null
@@ -4647,8 +4906,8 @@ body { font-size: 14px; line-height: 1.5; }
   }
   // ---------- campaign page ----------
   function asFact(label, big, text) { var c = el('div', 'asp-fact'); c.append(el('div', 'l', label), el('div', 'v', big), el('div', 't', text)); return c }
-  function asCampaignPage(wrap, co, c, m, checks) {
-    wrap.append(asCrumbs([['Anzeigen', {}], [co.name, { co: co.id }], [asShort(c.name)]]))
+  function asCampaignPage(wrap, co, c, m, checks, perf) {
+    wrap.append(asCrumbs([['Werbung', { co: co.id }], [asShort(c.name)]]))
     var r = asRange(c, m)
     var open = asOpen(checks)
     var head = el('header', 'asp-head')
@@ -4669,6 +4928,19 @@ body { font-size: 14px; line-height: 1.5; }
       asFact('Gebiet', c.radius.length ? c.radius.map(function (x) { return pct.format(x.km) + ' km' }).join(' + ') : c.places.length ? plural(c.places.length, ['Ort', 'Orte']) : 'keins', c.radius.length ? 'Umkreis um den Betrieb' : c.places.slice(0, 3).map(function (p) { return p.name }).join(', ')),
       asFact('Erwartet', r ? r[0] + '–' + r[1] + ' Klicks' : '–', r ? 'pro Tag, bei bisher Ø ' + money.format(r[2]) + ' pro Klick' : 'noch keine Vergleichswerte'))
     wrap.append(facts)
+    // what this campaign did in the chosen period
+    if (perf && perf.row && (perf.row.clicks || perf.row.spend)) {
+      var pr = perf.row, pl = pr.leads !== null && pr.leads !== undefined ? pr.leads : pr.conversions
+      var res = el('section', 'asp-res')
+      res.append(el('h2', null, 'Im gewählten Zeitraum'))
+      var kp = el('div', 'kpis')
+      kp.append(kpi('Ausgegeben', money.format(pr.spend), 'von ' + asEuro(c.budget) + ' pro Tag'),
+        kpi('Klicks', nf.format(pr.clicks), pr.clicks ? money.format(pr.spend / pr.clicks) + ' pro Klick' : ''),
+        kpi('Anfragen', nf.format(Math.round(pl || 0)), pl ? money.format(pr.spend / pl) + ' pro Anfrage' : 'noch keine'))
+      res.append(kp)
+      if (perf.share && perf.share.impression_share !== null && perf.share.impression_share !== undefined) res.append(shareBlock(perf.share))
+      wrap.append(res)
+    }
     var grid = el('div', 'asp-grid'), main = el('div', 'asp-main'), side = el('aside', 'asp-side')
     grid.append(main, side); wrap.append(grid)
     // 1. checklist
@@ -4704,40 +4976,35 @@ body { font-size: 14px; line-height: 1.5; }
       })
     })
     main.append(asSection('ads', 'Anzeigen · ' + nAds, 'Antippen für die Vorschau und alle Texte.', nAds ? ads : asEmpty('Noch keine Anzeigen in dieser Kampagne.')))
-    // 3. keywords
-    var kw = el('div')
-    var nKw = 0
+    // 3. keywords: numbers of the chosen period, or the old account's 90 days while the campaign is new
+    var kwLive = !!perf && perf.keywords.some(function (k) { return k.clicks || k.impressions })
+    var byKw = {}
+    if (kwLive) perf.keywords.forEach(function (k) { byKw[k.ad_group + '|' + k.keyword.toLowerCase()] = k })
+    var kw = el('div'), nKw = 0
     c.groups.forEach(function (g, gi) {
       nKw += g.keywords.length
-      var rows = g.keywords.map(function (k) { return { k: k, h: m.kwHist[k.text.toLowerCase()] } })
-      rows.sort(function (a, b) { return ((b.h && b.h.c) || 0) - ((a.h && a.h.c) || 0) || a.k.text.localeCompare(b.k.text) })
-      var clicks = rows.reduce(function (a, x) { return a + ((x.h && x.h.c) || 0) }, 0), enq = rows.reduce(function (a, x) { return a + ((x.h && x.h.v) || 0) }, 0)
-      var max = Math.max.apply(null, rows.map(function (x) { return (x.h && x.h.c) || 0 }).concat([1]))
+      var rows = g.keywords.map(function (k) {
+        var p = kwLive ? byKw[g.name + '|' + k.text.toLowerCase()] : null, h = kwLive ? null : m.kwHist[k.text.toLowerCase()]
+        var row = { text: k.text, tag: AS_MATCH[k.match] || k.match, clicks: 0 }
+        if (p && (p.clicks || p.impressions)) { row.clicks = p.clicks; row.spend = p.spend; row.leads = p.site_leads !== null && p.site_leads !== undefined ? p.site_leads : p.conversions; row.verdict = keywordVerdict(p) }
+        else if (h && (h.c || h.i)) { row.clicks = h.c; row.spend = h.s; row.leads = h.v }
+        else row.note = kwLive ? 'im Zeitraum nicht gezeigt' : 'neu · noch keine Daten'
+        return row
+      })
+      rows.sort(function (a, b) { return (b.clicks || 0) - (a.clicks || 0) || (a.note ? 1 : 0) - (b.note ? 1 : 0) || a.text.localeCompare(b.text) })
+      var clicks = rows.reduce(function (a, x) { return a + (x.clicks || 0) }, 0), enq = rows.reduce(function (a, x) { return a + (x.leads || 0) }, 0)
       var det = el('details', 'asp-grp'); if (gi === 0) det.open = true
       var sm = el('summary'); sm.append(el('b', null, g.name), el('span', null, plural(g.keywords.length, ['Keyword', 'Keywords']) + (clicks ? ' · ' + plural(clicks, ['Klick', 'Klicks']) : '') + (enq ? ' · ' + plural(Math.round(enq), ['Anfrage', 'Anfragen']) : '')))
-      det.append(sm)
-      var t = el('div', 'asx-kwtab')
-      var th = el('div', 'th'); ;['Keyword', 'Klicks', 'Ø Preis', 'Anfragen'].forEach(function (x, i) { th.append(el('span', i ? 'num' : '', x)) }); t.append(th)
-      var LIM = 8
-      var paintRows = function (all) {
-        Array.prototype.slice.call(t.querySelectorAll('.tr, .asx-more')).forEach(function (n) { n.remove() })
-        ;(all ? rows : rows.slice(0, LIM)).forEach(function (x) {
-          var tr = el('div', 'tr')
-          tr.append(asKwText(x.k.text, x.k.match))
-          if (x.h && (x.h.c || x.h.i)) {
-            var cc = el('span', 'num clk'); if (x.h.c) { var bar = el('i'); bar.style.width = (x.h.c / max * 100) + '%'; cc.append(bar) } cc.append(el('b', null, nf.format(x.h.c)))
-            tr.append(cc, el('span', 'num', x.h.c ? money.format(x.h.s / x.h.c) : '–'), el('span', 'num' + (x.h.v ? ' g' : ''), x.h.v ? nf.format(Math.round(x.h.v * 10) / 10) : '0'))
-          } else tr.append(el('span', 'nodata', 'neu · noch keine Daten'))
-          t.append(tr)
-        })
-        if (!all && rows.length > LIM) { var b = el('button', 'asx-more', 'Alle ' + rows.length + ' Keywords anzeigen'); b.type = 'button'; b.onclick = function () { paintRows(true) }; t.append(b) }
-      }
-      paintRows(false)
-      det.append(t); kw.append(det)
+      det.append(sm, kwList(rows, { verdict: kwLive, limit: 8 }))
+      kw.append(det)
     })
-    kw.prepend(el('p', 'asp-fnote', 'Suchen, bei denen die Anzeige erscheinen kann. Zahlen: letzte 90 Tage im bisherigen Konto.'))
+    kw.prepend(el('p', 'asp-fnote', 'Suchen, bei denen die Anzeige erscheinen kann. ' + (kwLive ? 'Zahlen: gewählter Zeitraum.' : 'Zahlen: letzte 90 Tage im bisherigen Konto.')))
     main.append(el('h2', 'k-folds-h', 'Einstellungen im Einzelnen'))
     main.append(asFoldSec('kw', 'Bei welchen Suchen erscheint die Anzeige?', plural(nKw, ['Keyword', 'Keywords']) + ' in ' + plural(c.groups.length, ['Gruppe', 'Gruppen']), kw))
+    if (perf && perf.terms.length) {
+      var tw = el('div', 'asp-terms'); tw.append(kwList(adsTermRows(perf.terms.slice().sort(function (a, b) { return b.clicks - a.clicks || b.spend - a.spend })), { first: 'Gesucht wurde' }))
+      main.append(asFoldSec('terms', 'Was wurde wirklich gesucht?', plural(perf.terms.length, ['Suchbegriff', 'Suchbegriffe']) + ' im gewählten Zeitraum', tw))
+    }
     // 4. negatives
     var neg = el('div', 'asx-chips')
     var sorted = c.negatives.slice().sort(function (a, b) { return a[0].localeCompare(b[0]) })
@@ -4810,7 +5077,7 @@ body { font-size: 14px; line-height: 1.5; }
     var all = []
     c.groups.forEach(function (gg, x) { gg.ads.forEach(function (_, y) { all.push([x, y]) }) })
     var idx = all.findIndex(function (p) { return p[0] === gi && p[1] === ai })
-    wrap.append(asCrumbs([['Anzeigen', {}], [co.name, { co: co.id }], [asShort(c.name), { co: co.id, c: c.id }], ['Anzeige ' + (idx + 1) + ' von ' + all.length]]))
+    wrap.append(asCrumbs([['Werbung', { co: co.id }], [asShort(c.name), { co: co.id, c: c.id }], ['Anzeige ' + (idx + 1) + ' von ' + all.length]]))
     var head = el('header', 'asp-head')
     var h = el('div', 'tt'); h.append(el('h1', null, g.name))
     var STR = { EXCELLENT: 'sehr gut', GOOD: 'gut', AVERAGE: 'mittel', POOR: 'schwach', PENDING: 'wird bewertet, sobald sie läuft' }
@@ -4879,144 +5146,6 @@ body { font-size: 14px; line-height: 1.5; }
     var meta = el('span', 'm'); meta.append(el('span', 'vd ' + v[1], v[0]), el('span', 'n', text.length + ' / ' + max))
     r.append(el('span', 'tx', text), bar, meta)
     return r
-  }
-  // ---------- page ----------
-  function renderAdSetup(view) {
-    var token = renderToken
-    var wrap = el('div', 'asx'); view.append(wrap)
-    var as = state.as || {}
-    var sk = el('div'); sk.append(skeletonRows(6)); wrap.append(sk)
-    var load = adSetupCache ? Promise.resolve(adSetupCache) : api('ad-setup').then(function (d) { adSetupCache = d; return d })
-    load.then(function (d) {
-      if (token !== renderToken) return
-      sk.remove()
-      var cos = d.companies.filter(function (c) { return c.setup })
-      var checks = {}
-      cos.forEach(function (c) { checks[c.id] = asChecks(c) })
-      if (as.c) {
-        var co = cos.filter(function (x) { return x.id === as.co })[0]
-        var camp = co && co.setup.campaigns.filter(function (x) { return x.id === as.c })[0]
-        if (!camp) { wrap.append(asEmpty('Diese Kampagne gibt es nicht mehr.')); return }
-        var page = el('div', 'asp'); wrap.append(page)
-        var mm = asModel(co)
-        if (as.ad) { var pr = as.ad.split('-').map(Number); asAdPage(page, co, camp, mm, pr[0], pr[1]) }
-        else asCampaignPage(page, co, camp, mm, checks[co.id][camp.name] || [])
-        return
-      }
-      var pick = as.co && cos.some(function (c) { return c.id === as.co }) ? as.co : (cos.length === 1 ? cos[0].id : 'all')
-      var onlyIssues = !!state.tabs.asIssues
-      var strip = el('div', 'asx-strip'), bar = el('div', 'asx-bar'), body = el('div', 'asx-list')
-      wrap.append(bar, strip, body)
-      function issuesOf(co) { return co.setup.campaigns.reduce(function (a, c) { return a + asOpen(checks[co.id][c.name]).length }, 0) }
-      function paintStrip() {
-        strip.replaceChildren()
-        var sel = cos.filter(function (c) { return pick === 'all' || c.id === pick })
-        var camps = [], issues = 0, bad = 0, hist = 0, clicks = 0
-        sel.forEach(function (co) {
-          co.setup.campaigns.forEach(function (c) { camps.push(c); clicks += (c.stats && c.stats.clicks) || 0; var o = asOpen(checks[co.id][c.name]); issues += o.length; bad += o.filter(function (x) { return x.level === 'bad' }).length })
-          if (co.history && co.history.totals) hist += co.history.totals.clicks || 0
-        })
-        var on = camps.filter(function (c) { return c.status === 'ENABLED' }).length
-        var budget = camps.reduce(function (a, c) { return a + c.budget }, 0)
-        var kws = camps.reduce(function (a, c) { return a + c.groups.reduce(function (b, g) { return b + g.keywords.length }, 0) }, 0)
-        var negs = camps.reduce(function (a, c) { return a + c.negatives.length }, 0)
-        var cells = el('div', 'cells')
-        var cell = function (l, v, unit, s, cls, onClick) {
-          var x = el(onClick ? 'button' : 'div', 'c' + (cls ? ' ' + cls : '')); if (onClick) { x.type = 'button'; x.onclick = onClick }
-          var vv = el('div', 'v'); vv.append(document.createTextNode(v)); if (unit) vv.append(el('small', null, unit))
-          x.append(el('div', 'l', l), vv, el('div', 's', s)); cells.append(x)
-        }
-        cell('Kampagnen', nf.format(camps.length), '', on ? on + ' aktiv, ' + (camps.length - on) + ' pausiert' : 'alle pausiert')
-        cell('Tagesbudget', nf.format(budget), ' €', '≈ ' + asEuro(Math.round(budget * 30.4)) + ' im Monat')
-        cell('Klicks (30 Tage)', nf.format(clicks), '', hist ? nf.format(hist) + ' im alten Konto' : 'noch keine Daten')
-        cell('Keywords', nf.format(kws), '', nf.format(negs) + ' Ausschlüsse')
-        cell('Hinweise', nf.format(issues), '', issues ? (onlyIssues ? 'Filter aktiv · alle zeigen' : (bad ? bad + ' wichtig · nur diese zeigen' : 'nur betroffene zeigen')) : 'alles in Ordnung', issues ? (bad ? 'bad' : 'warn') + (onlyIssues ? ' act' : '') : '', issues ? function () { onlyIssues = !onlyIssues; state.tabs.asIssues = onlyIssues; paintAll() } : null)
-        strip.append(cells)
-      }
-      function paintBar() {
-        bar.replaceChildren()
-        var sumOf = function (list) {
-          var camps = 0, budget = 0, iss = 0
-          list.forEach(function (co) { camps += co.setup.campaigns.length; budget += co.setup.campaigns.reduce(function (a, c) { return a + c.budget }, 0); iss += issuesOf(co) })
-          return { camps: camps, budget: budget, iss: iss }
-        }
-        var line = function (x) { return plural(x.camps, ['Kampagne', 'Kampagnen']) + ' · ' + asEuro(x.budget) + '/Tag' }
-        var badge = function (n) {
-          var b = el('span', 'asx-cbadge ' + (n ? 'warn' : 'ok'))
-          if (n) b.append(el('b', null, nf.format(n)), el('i', null, n === 1 ? ' Hinweis' : ' Hinweise'))
-          else b.append(el('b', null, '✓'), el('i', null, ' in Ordnung'))
-          b.title = n ? plural(n, ['Hinweis', 'Hinweise']) : 'in Ordnung'
-          return b
-        }
-        var allIcon = function () { return html('<span class="asx-allic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span>') }
-        var logoOf = function (id) { var meta = COMPANIES.filter(function (x) { return x.id === id })[0]; return meta ? companyLogo(meta) : allIcon() }
-        // company picker: one big button, the list folds out below it
-        if (cos.length > 1) {
-          var pw = el('div', 'asx-pick')
-          var cur = pick === 'all' ? null : cos.filter(function (c) { return c.id === pick })[0]
-          var btn = el('button', 'asx-pickbtn'); btn.type = 'button'
-          btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false')
-          var tt = el('span', 'tt')
-          tt.append(el('b', null, cur ? cur.name : 'Alle Firmen'), el('span', null, line(sumOf(cur ? [cur] : cos))))
-          btn.append(cur ? logoOf(cur.id) : allIcon(), tt, html('<svg class="dn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 10l5 5 5-5"/></svg>'))
-          var menu = el('div', 'asx-menu'); menu.hidden = true; menu.setAttribute('role', 'listbox')
-          var items = []
-          var add = function (id, name, x, logo) {
-            var it = el('button', 'it' + (pick === id ? ' on' : '')); it.type = 'button'; it.setAttribute('role', 'option'); it.setAttribute('aria-selected', String(pick === id))
-            var t = el('span', 'tt'); t.append(el('b', null, name), el('span', null, line(x)))
-            it.append(logo, t, badge(x.iss))
-            it.onclick = function () { close(); pick = id; state.as = id === 'all' ? {} : { co: id }; saveUrl(); paintAll() }
-            menu.append(it); items.push(it)
-          }
-          add('all', 'Alle Firmen', sumOf(cos), allIcon())
-          menu.append(el('div', 'sep'))
-          cos.forEach(function (co) { add(co.id, co.name, sumOf([co]), logoOf(co.id)) })
-          var outside = function (e) { if (!pw.contains(e.target)) close() }
-          var keys = function (e) {
-            var i = items.indexOf(document.activeElement)
-            if (e.key === 'Escape') { close(); btn.focus() }
-            else if (e.key === 'ArrowDown') { e.preventDefault(); items[Math.min(items.length - 1, i + 1)].focus() }
-            else if (e.key === 'ArrowUp') { e.preventDefault(); items[Math.max(0, i - 1)].focus() }
-          }
-          var open = function () {
-            menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); pw.classList.add('open')
-            document.addEventListener('click', outside, true); document.addEventListener('keydown', keys)
-            var sel = items.filter(function (x) { return x.classList.contains('on') })[0] || items[0]; sel.focus()
-          }
-          var close = function () {
-            menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); pw.classList.remove('open')
-            document.removeEventListener('click', outside, true); document.removeEventListener('keydown', keys)
-          }
-          btn.onclick = function () { menu.hidden ? open() : close() }
-          pw.append(btn, menu)
-          bar.append(pw)
-        }
-        var right = el('div', 'asx-barr')
-        // which campaigns: all of them, or only those that still need work
-        var seg2 = el('div', 'asx-seg2'); seg2.setAttribute('role', 'radiogroup')
-        ;[[false, 'Alle Kampagnen'], [true, 'Nur mit Hinweisen']].forEach(function (o) {
-          var b = el('button', onlyIssues === o[0] ? 'on' : '', o[1]); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(onlyIssues === o[0]))
-          b.onclick = function () { if (onlyIssues === o[0]) return; onlyIssues = o[0]; state.tabs.asIssues = onlyIssues; paintAll() }
-          seg2.append(b)
-        })
-        right.append(seg2)
-        if (isAdmin()) {
-          var rf = el('button', 'asx-refresh'); rf.type = 'button'; rf.title = 'Neu aus Google Ads laden'
-          rf.append(html('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg>'), el('span', null, 'Aktualisieren'))
-          rf.onclick = function () { rf.disabled = true; rf.lastChild.textContent = 'Lädt …'; fetch('/api/ad-setup/refresh', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin' }).then(function () { adSetupCache = null; render(true) }).catch(function () { rf.disabled = false; rf.lastChild.textContent = 'Nochmal versuchen' }) }
-          right.append(rf)
-        }
-        bar.append(right)
-      }
-      function paintAll() {
-        paintStrip(); paintBar()
-        body.replaceChildren()
-        var n = 0
-        cos.filter(function (c) { return pick === 'all' || c.id === pick }).forEach(function (co) { var s = asCompany(co, checks[co.id], onlyIssues); if (s) { body.append(s); n++ } })
-        if (!n) body.append(asEmpty(onlyIssues ? 'Keine Kampagne mit offenen Hinweisen.' : 'Keine Kampagnen.'))
-      }
-      paintAll()
-    }).catch(function () { if (token === renderToken) { sk.remove(); wrap.append(asEmpty('Die Anzeigen-Übersicht konnte nicht geladen werden.')) } })
   }
   function renderGoogleTab(view) {
     siteSwitch(view, true)
@@ -5388,7 +5517,6 @@ body { font-size: 14px; line-height: 1.5; }
     return wrap
   }
   // ---------- Google Ads: campaigns, keywords, search terms, timing, landing pages ----------
-  var ADS_TABS = [['campaigns', 'Überblick'], ['keywords', 'Keywords'], ['terms', 'Suchbegriffe'], ['timing', 'Zeiten & Geräte'], ['urls', 'Zielseiten']]
   function flagEl(text, kind) { return el('span', 'flag2 ' + kind, text) }
   function cellNode(node) { return { node: node } }
   function richTable(headers, rows, cls) {
@@ -5506,134 +5634,6 @@ body { font-size: 14px; line-height: 1.5; }
     }
     box.append(dot, body)
     return box
-  }
-  function renderAds() {
-    var section = $('ads'), token = renderToken
-    if (!section) return
-    var tab = state.tabs.ads || 'campaigns'
-    section.replaceChildren()
-    header(section, ADS_TABS, tab, function (t) { state.tabs.ads = t; renderAds() }, null)
-    var sk = skeletonRows(4); section.append(sk)
-    var key = qs()
-    var deep = adsCache && adsCache.key === key ? Promise.resolve(adsCache.data) : api('ads-deep').then(function (d) { adsCache = { key: key, data: d }; return d })
-    return Promise.all([api('ads'), deep]).then(function (res) {
-      if (token !== renderToken) return
-      sk.remove()
-      var d = res[0], x = res[1]
-      if (!d.results.length && !x.keywords.length) { section.append(el('div', 'empty', 'Keine Anzeigen-Ausgaben in diesem Zeitraum')); return }
-      var t = d.totals
-      // the website tracker is the better count; Google's conversions fill in while it has none
-      var results = t.leads || 0, fromGoogle = false
-      if (!results && t.conversions) { results = t.conversions; fromGoogle = true }
-
-      if (tab === 'campaigns') {
-        section.append(adsSummary(t, results, fromGoogle, d.tracking_since))
-        var kpis = el('div', 'kpis'), spendN = el('div', 'n')
-        var k1 = el('div', 'kpi'); k1.append(labelWithInfo('k', 'Ausgegeben'), spendN, el('div', 's', 'für ' + nf.format(t.clicks) + (t.clicks === 1 ? ' Klick' : ' Klicks')))
-        countUp(spendN, t.spend, function (v) { return money.format(v) })
-        kpis.append(
-          k1,
-          kpi('Preis pro Klick', t.clicks ? money.format(t.spend / t.clicks) : '–', t.impressions ? nf.format(t.impressions) + '× gezeigt, ' + pct.format((t.clicks / t.impressions) * 100) + ' % geklickt' : ''),
-          kpi('Anfragen', nf.format(results), fromGoogle ? 'laut Google (Website zählt noch keine)' : 'Google zählt ' + nf.format(t.conversions) + ' Conversions'),
-          kpi('Preis pro Anfrage', results ? money.format(leadSpend(t, fromGoogle) / results) : '–', results ? (leadSpend(t, fromGoogle) < t.spend ? 'Ausgaben seit Messbeginn ÷ Anfragen' : 'Ausgaben ÷ Anfragen') : 'erst mit der ersten Anfrage')
-        )
-        section.append(kpis)
-        var shareBy = {}
-        x.share.forEach(function (r) { shareBy[r.campaign] = r })
-        section.append(el('div', 'sub-h', d.results.length === 1 ? 'Kampagne' : d.results.length + ' Kampagnen'))
-        var list = el('div', 'camps')
-        d.results.forEach(function (r) {
-          var row = el('div', 'camp'), head = el('div', 'ch')
-          head.append(el('b', null, r.campaign))
-          var nums = el('div', 'cn')
-          nums.append(stat2(money.format(r.spend), 'ausgegeben'), stat2(nf.format(r.clicks), r.clicks === 1 ? 'Klick' : 'Klicks'),
-            stat2(r.leads !== null ? nf.format(r.leads) : nf.format(r.conversions), r.leads !== null ? 'Anfragen' : 'Conversions'))
-          head.append(nums)
-          row.append(head)
-          var sh = shareBy[r.campaign]
-          if (sh && sh.impression_share !== null) row.append(shareBlock(sh))
-          list.append(row)
-        })
-        section.append(list)
-      } else if (tab === 'keywords') {
-        // by default only keywords somebody clicked; the rest is one tap away
-        var active = x.keywords.filter(function (k) { return k.clicks > 0 })
-        var idle = x.keywords.length - active.length
-        var showAll = !!section.dataset.all
-        var rows = showAll ? x.keywords : active
-        if (!rows.length) section.append(el('div', 'empty', 'Kein Keyword wurde in diesem Zeitraum geklickt'))
-        else {
-          var hasLeadCol = rows.some(function (k) { return k.site_leads !== null })
-          var hasOrganic = rows.some(function (k) { return k.organic_position !== null })
-          var hasQuality = rows.some(function (k) { return k.quality_score !== null })
-          var heads = ['Keyword', 'Bewertung']
-          if (hasQuality) heads.push('Qualität')
-          heads.push('Klicks', 'Preis/Klick', 'Ausgegeben', 'Anfragen')
-          if (hasOrganic) heads.push('Ohne Anzeige')
-          section.append(richTable(heads, rows.map(function (k) {
-            var leads = hasLeadCol && k.site_leads !== null ? k.site_leads : k.conversions
-            var row = [twoLine(k.keyword, MATCH_WORDS[k.match_type] || '', k.site), cellNode(verdictChip(keywordVerdict(k)))]
-            if (hasQuality) row.push(qualityCell(k.quality_score))
-            row.push(k.clicks ? nf.format(k.clicks) : { text: '0', muted: true },
-              k.cpc === null ? { text: '', muted: true } : { text: money.format(k.cpc), muted: true },
-              k.spend ? money.format(k.spend) : { text: '0 €', muted: true },
-              leads ? nf.format(leads) : { text: '0', muted: true })
-            if (hasOrganic) row.push(k.organic_position === null ? { text: '', muted: true } : { text: 'Platz ' + Math.round(k.organic_position), muted: true })
-            return row
-          }), 'kwt'))
-        }
-        if (idle) section.append(toggleMore(showAll ? 'Nur geklickte Keywords zeigen' : '+ ' + idle + (idle === 1 ? ' Keyword' : ' Keywords') + ' ohne Klick anzeigen', function () {
-          if (section.dataset.all) delete section.dataset.all; else section.dataset.all = '1'
-          renderAds()
-        }))
-      } else if (tab === 'terms') {
-        var terms = x.search_terms.slice(0, section.dataset.all ? 400 : 12)
-        if (!terms.length) section.append(el('div', 'empty', 'Noch keine Suchbegriffe mit Klick in diesem Zeitraum'))
-        else {
-          section.append(el('div', 'lead-in', 'Das haben Menschen wirklich bei Google eingegeben, bevor sie auf eine Anzeige geklickt haben.'))
-          section.append(richTable(['Gesucht wurde', 'Bewertung', 'Klicks', 'Ausgegeben', 'Anfragen'], terms.map(function (r) {
-            return [twoLine(r.term, r.is_keyword ? 'ist ein Keyword' : r.status === 'EXCLUDED' ? 'ausgeschlossen' : 'kein eigenes Keyword', r.site),
-              cellNode(verdictChip(termVerdict(r))), nf.format(r.clicks), money.format(r.spend), r.conversions ? nf.format(r.conversions) : { text: '0', muted: true }]
-          }), 'kwt'))
-          if (x.search_terms.length > 12) section.append(toggleMore(section.dataset.all ? 'Weniger anzeigen' : 'Alle ' + x.search_terms.length + ' Suchbegriffe anzeigen', function () {
-            if (section.dataset.all) delete section.dataset.all; else section.dataset.all = '1'
-            renderAds()
-          }))
-        }
-      } else if (tab === 'timing') {
-        var hours = {}
-        x.segments.hour.forEach(function (h) { hours[Number(h.key)] = h })
-        var maxS = Math.max.apply(null, x.segments.hour.map(function (h) { return h.spend }).concat([1]))
-        var hb = el('div', 'hours'), hl = el('div', 'hlab')
-        for (var i = 0; i < 24; i++) {
-          var h = hours[i] || { spend: 0, clicks: 0, conversions: 0 }
-          var bar2 = el('div', (h.conversions ? 'cv' : '') + (i < 7 || i > 20 ? ' off' : ''))
-          bar2.dataset.h = Math.max(h.spend ? 3 : 0, (h.spend / maxS) * 100) + '%'
-          bar2.title = String(i).padStart(2, '0') + ' Uhr: ' + money.format(h.spend) + ', ' + nf.format(h.clicks) + ' Klicks, ' + pct.format(h.conversions) + ' Anfragen'
-          hb.append(bar2)
-          hl.append(el('span', null, i))
-        }
-        section.append(el('div', 'sub-h', 'Wann das Geld ausgegeben wird'), hb, hl)
-        var lg2 = el('div', 'legend')
-        ;[['var(--ink-soft)', 'Ausgaben'], ['var(--ink)', 'Stunde mit Anfrage']].forEach(function (l) { var s2 = el('span'), ii = el('i'); ii.style.background = l[0]; s2.append(ii, document.createTextNode(l[1])); lg2.append(s2) })
-        section.append(lg2)
-        requestAnimationFrame(function () { requestAnimationFrame(function () { Array.prototype.forEach.call(hb.children, function (b, j) { b.style.transitionDelay = (j * 18) + 'ms'; b.style.height = b.dataset.h }) }) })
-        section.append(el('div', 'sub-h', 'Auf welchen Geräten'))
-        var anyConv = x.segments.device.some(function (r) { return r.conversions > 0 })
-        section.append(richTable(['Gerät', 'Klicks', 'Ausgegeben', 'Anfragen'].concat(anyConv ? ['Preis pro Anfrage'] : []), x.segments.device.map(function (r) {
-          var row = [DEVICE_NAMES[r.key] || r.key, nf.format(r.clicks), money.format(r.spend), r.conversions ? nf.format(r.conversions) : { text: '0', muted: true }]
-          if (anyConv) row.push(r.conversions ? money.format(r.spend / r.conversions) : { text: '', muted: true })
-          return row
-        })))
-      } else if (tab === 'urls') {
-        if (!x.segments.url.length) { section.append(el('div', 'empty', 'Noch keine Daten zu Zielseiten')); return }
-        section.append(el('div', 'lead-in', 'Auf diesen Seiten landen Menschen nach dem Klick auf eine Anzeige.'))
-        section.append(richTable(['Seite', 'Bewertung', 'Klicks', 'Ausgegeben', 'Anfragen'], x.segments.url.slice(0, 30).map(function (r) {
-          var v = r.conversions ? ['Bringt Anfragen', 'good'] : r.spend >= 20 ? ['Kostet ohne Ergebnis', 'bad'] : ['Noch zu wenig Daten', 'muted']
-          return [twoLine(r.key.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') || '/', null, null), cellNode(verdictChip(v)), nf.format(r.clicks), money.format(r.spend), r.conversions ? nf.format(r.conversions) : { text: '0', muted: true }]
-        }), 'kwt'))
-      }
-    }).catch(function (e) { console.error(e); sk.replaceWith(el('div', 'empty', 'Fehler beim Laden')) })
   }
   function stat2(v, k) { var s = el('div', 's2'); s.append(el('b', null, v), el('span', null, k)); return s }
   function toggleMore(text, onClick) { var b = el('button', 'more-btn', text); b.type = 'button'; b.onclick = onClick; return b }
@@ -8006,14 +8006,13 @@ body { font-size: 14px; line-height: 1.5; }
     var items = [
       { t: 'Übersicht', s: 'Alle Unternehmen', href: urlFor({}), icon: 'grid' },
       { t: 'Chancen', s: 'Was sich verbessern lässt', href: urlFor({ view: 'insights' }), view: 'insights', icon: 'bulb' },
-      { t: 'Anzeigen', s: 'Kampagnen, Gebiet, Anzeigen und Assets', href: urlFor({ view: 'adsetup' }), view: 'adsetup', icon: 'grid' },
       { t: 'Konto', s: 'Passwort und Zugänge', href: urlFor({ view: 'account' }), view: 'account', icon: 'user' }
     ]
     COMPANIES.forEach(function (c) {
       items.push({ t: c.name, s: c.sites.length > 1 ? c.sites.length + ' Websites' : (c.sites[0] || {}).domain, href: urlFor({ scope: 'company:' + c.id }), scope: 'company:' + c.id, logo: c })
       SITE_TABS.slice(1).forEach(function (tab) {
         var site = TOOL_VIEWS.indexOf(tab[0]) >= 0 ? (c.sites[0] || {}).domain : null
-        if (tab[0] === 'ads' && !c.sites.some(function (s) { return s.ads_account })) return
+        if (tab[0] === 'ads' && !c.sites.some(function (s) { return s.ads_account || s.company_ads })) return
         items.push({ t: tab[1], s: c.name, href: urlFor({ view: tab[0], site: site, scope: site ? null : 'company:' + c.id }), view: tab[0], site: site, scope: site ? null : 'company:' + c.id, logo: c, sub: true })
       })
       if (c.sites.length > 1) c.sites.forEach(function (s2) { items.push({ t: s2.name, s: s2.domain, href: urlFor({ site: s2.domain }), site: s2.domain, logo: c, sub: true }) })

@@ -129,7 +129,7 @@ async function api(request, env, url, user) {
     const { results } = await db
       .prepare(
         `SELECT s.domain, s.name, s.company, s.favicon_url, s.logo_url, s.config, s.ads_account, s.gsc_property,
-                c.name AS company_name, c.logo_domain, c.sort, c.favicon_url AS company_favicon, c.logo_url AS company_logo
+                c.name AS company_name, c.ads_account AS company_ads, c.logo_domain, c.sort, c.favicon_url AS company_favicon, c.logo_url AS company_logo
          FROM sites s LEFT JOIN companies c ON c.id = s.company
          WHERE ? IS NULL OR s.company = ?
          ORDER BY c.sort, c.name, s.domain = c.logo_domain DESC, s.name`
