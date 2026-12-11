@@ -254,12 +254,14 @@ async function syncSearchPages(env, site, dateFrom, dateTo) {
   for (const r of rows) {
     const date = toDate(r.date)
     if (!date || !r.query || !r.page) continue
-    const key = `${date}|${r.query}|${r.page}`
+    const query = String(r.query).slice(0, 300)
+    const page = String(r.page).slice(0, 300)
+    const key = `${date}|${query}|${page}`
     if (seen.has(key)) continue
     seen.add(key)
     statements.push(
       env.DB.prepare('INSERT INTO search_pages (site, date, query, page, clicks, impressions, position) VALUES (?, ?, ?, ?, ?, ?, ?)').bind(
-        site.domain, date, String(r.query).slice(0, 300), String(r.page).slice(0, 300), num(r.clicks), num(r.impressions), num(r.position)
+        site.domain, date, query, page, num(r.clicks), num(r.impressions), num(r.position)
       )
     )
   }
