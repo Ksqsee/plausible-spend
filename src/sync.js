@@ -348,6 +348,23 @@ async function run(env, log, source, site, fn) {
   await logSync(env, entry)
 }
 
+// A company's own account (companies.ads_account, what the campaign setup reads) always belongs to
+// its main site too, so a newly linked account is fetched even if nobody added it to the site.
+// Main site: the one already holding an account, else the logo domain, else the first one.
+export function withCompanyAccounts(sites, companies) {
+  const out = sites.map((s) => ({ ...s }))
+  for (const co of companies) {
+    if (!co.ads_account) continue
+    const own = out.filter((s) => s.company === co.id)
+    if (!own.length) continue
+    const main = own.find((s) => s.ads_account) || own.find((s) => s.domain === co.logo_domain) || own[0]
+    const list = (main.ads_account || '').split(',').map((x) => x.trim()).filter(Boolean)
+    for (const acc of co.ads_account.split(',').map((x) => x.trim()).filter(Boolean)) if (!list.includes(acc)) list.push(acc)
+    main.ads_account = list.join(',')
+  }
+  return out
+}
+
 // days: window for spend, queries and GBP. detailDays: window for keyword level tables,
 // which are larger; the scheduled run keeps it short to stay well inside D1 write limits.
 export async function syncAll(env, days = 30, detailDays = days) {
@@ -360,7 +377,8 @@ export async function syncAll(env, days = 30, detailDays = days) {
   const dateFrom = startDate(today, days)
   const detailFrom = startDate(today, detailDays)
 
-  const { results: sites } = await env.DB.prepare('SELECT * FROM sites').all()
+  const { results: rawSites } = await env.DB.prepare('SELECT * FROM sites').all()
+  const sites = withCompanyAccounts(rawSites, (await env.DB.prepare('SELECT id, ads_account, logo_domain FROM companies').all()).results)
   const log = []
   for (const site of sites) {
     if (site.ads_account) {
