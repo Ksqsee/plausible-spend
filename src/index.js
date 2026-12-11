@@ -495,7 +495,7 @@ button.go { background: var(--accent); border-color: var(--accent); color: #fff;
 <div class="brand"><img src="/logo.svg?v=3" alt="">Gruppenwerk Analytics</div>
 <h1>${who} möchte deine Zahlen lesen</h1>
 <p>Nach dem Erlauben kann diese App Besucher, Anfragen, Google-Anzeigen und Google-Suche abrufen, mit den Rechten des Logins unten.</p>
-<ul><li>Nur lesen: nichts wird geändert.</li><li>Ein Firmen-Login sieht nur die eigene Firma.</li><li>Der Zugang geht an <b>${e(d.redirectHost)}</b>.</li></ul>
+<ul><li>Nur lesen: nichts wird geändert (Admins können Daten neu von Google abrufen lassen).</li><li>Ein Firmen-Login sieht nur die eigene Firma.</li><li>Der Zugang geht an <b>${e(d.redirectHost)}</b>.</li></ul>
 ${d.redirectIsLoopback ? '<p class="warn">Der Zugang geht an ein Programm auf diesem Computer. Nur fortfahren, wenn du die Anmeldung gerade selbst dort gestartet hast.</p>' : ''}
 ${d.clientDomain ? '' : '<p style="font-size:13px;color:var(--text-3)">Der Name der App ist von ihr selbst angegeben.</p>'}
 <form method="post" action="/authorize" autocomplete="on">

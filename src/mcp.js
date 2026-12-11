@@ -48,14 +48,15 @@ function fail(message) {
 
 // The paths of the dashboard API that only read and that a tool may reach with "abfrage".
 const READ_PATHS = ['overview', 'timeseries', 'breakdown', 'ads', 'search', 'leads', 'funnel', 'forms', 'content', 'when', 'paths', 'summary',
-  'months', 'trends', 'ads-deep', 'gbp', 'insights', 'journey', 'simfunnel', 'before', 'realtime', 'monitor', 'audits', 'audit', 'xray']
+  'months', 'trends', 'ads-deep', 'gbp', 'insights', 'journey', 'simfunnel', 'before', 'realtime', 'monitor', 'audits', 'audit', 'xray', 'heat',
+  'sites-summary', 'tracking', 'sync-log', 'gsc-check']
 
 export async function handleMcp(request, env, user, api) {
   // one dashboard API call, as this user, through the same code the dashboard uses
-  const call = async (path, params) => {
+  const call = async (path, params, method = 'GET') => {
     const url = new URL('https://mcp.internal/api/' + path)
     for (const [k, v] of Object.entries(params || {})) if (v !== undefined && v !== null && v !== '') url.searchParams.set(k, String(v))
-    const res = await api(new Request(url, { method: 'GET' }), env, url, user)
+    const res = await api(new Request(url, { method }), env, url, user)
     const body = await res.json()
     if (res.status >= 400) throw new Error(body && body.error ? body.error : 'HTTP ' + res.status)
     return body
@@ -205,15 +206,35 @@ export async function handleMcp(request, env, user, api) {
 
     server.registerTool('abfrage', {
       title: 'Weitere Dashboard-Abfrage',
-      description: 'Jede andere lesende Abfrage des Dashboards, für Fälle, die die anderen Werkzeuge nicht abdecken: funnel (Weg zur Anfrage), forms (Formulare), content (Inhalte), when (Wochentage/Uhrzeiten), paths (Klickpfade), journey, simfunnel, gbp (Google-Unternehmensprofil), timeseries, realtime, monitor (Erreichbarkeit), audits und audit (Website-Check, braucht website und optional seite), xray (eine Seite, braucht seite), before (Anfragen vor Messbeginn).',
+      description: 'Jede andere lesende Abfrage des Dashboards, für Fälle, die die anderen Werkzeuge nicht abdecken: funnel (Weg zur Anfrage), forms (Formulare), content (Inhalte), when (Wochentage/Uhrzeiten), paths (Klickpfade), journey, simfunnel, gbp (Google-Unternehmensprofil), timeseries, realtime, monitor (Erreichbarkeit), audits und audit (Website-Check, braucht website und optional seite), xray und heat (eine Seite, braucht website und seite; heat auch geraet), before (Anfragen vor Messbeginn), sites-summary (alle Websites im Vergleich). Nur Admin: tracking (Snippet-Status je Website), sync-log (letzte Abrufe von Google), gsc-check (Search Console gegen eigene Zählung).',
       inputSchema: z.object({
         pfad: z.enum(READ_PATHS),
         ...scopeArgs, ...periodArgs,
-        seite: z.string().max(300).optional().describe('Seitenpfad wie /kontakt, für audit und xray'),
+        seite: z.string().max(300).optional().describe('Seitenpfad wie /kontakt, für audit, xray und heat'),
+        geraet: z.enum(['desktop', 'mobile']).optional().describe('Für heat, Standard desktop'),
         filter: z.string().max(2000).optional().describe('Optional: JSON-Liste von [dimension, wert], z. B. [["source","Google Ads"]]')
       }),
       annotations: READ_ONLY
-    }, tool(async (a) => text(await call(a.pfad, query(a, { xpage: a.seite, filters: a.filter })))))
+    }, tool(async (a) => text(await call(a.pfad, query(a, { xpage: a.seite, filters: a.filter, device: a.geraet })))))
+
+    server.registerTool('daten_aktualisieren', {
+      title: 'Daten neu von Google abrufen',
+      description: 'Nur Admin. Holt Daten sofort neu, statt auf den Abruf alle 6 Stunden zu warten: "einrichtung" = Kampagnen-Einrichtung einer Firma aus Google Ads (Status, Budgets, Keywords …), "zahlen" = Werbe- und Suchzahlen aller Websites der letzten Tage. Ändert nichts in Google Ads.',
+      inputSchema: z.object({
+        art: z.enum(['einrichtung', 'zahlen']),
+        firma: z.string().max(40).optional().describe('Für einrichtung: Firmen-ID; ohne = alle Firmen (dauert länger)'),
+        tage: z.number().int().min(1).max(30).optional().describe('Für zahlen: wie viele Tage zurück, Standard 3')
+      }),
+      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true }
+    }, tool(async (a) => {
+      if (a.art === 'einrichtung') {
+        const r = await call('ad-setup/refresh', { company: a.firma }, 'POST')
+        const errors = (Array.isArray(r) ? r : []).filter((x) => x && x.error)
+        return errors.length ? fail('Abruf fehlgeschlagen: ' + JSON.stringify(errors)) : text(r, 'Einrichtung neu abgerufen.')
+      }
+      const days = a.tage || 3
+      return text(await call('sync', { days, detail: days }, 'POST'), 'Zahlen neu abgerufen.')
+    }))
 
     return server
   }

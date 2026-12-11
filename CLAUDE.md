@@ -10,7 +10,7 @@ Dashboard und Tracking für die Websites der Gruppenwerk-Firmen (Handwerksbetrie
 
 ## Daten lesen, ohne Cloudflare-Zugang
 
-Der Worker hat einen MCP-Endpunkt: `https://gw-analytics.ksqsebastian.workers.dev/mcp` (OAuth, Anmeldung mit einem Dashboard-Login; Admin sieht alles, Firmen-Login nur die eigene Firma; nur lesend). Als Connector in claude.ai eingetragen, haben ihn alle Sitzungen. Werkzeuge: `firmen_und_websites`, `ueberblick`, `anfragen`, `website_besucher`, `werbung`, `kampagnen_einrichtung`, `google_suche`, `chancen`, `verlauf`, `abfrage`. Code: `src/mcp.js` (ruft dieselbe `api()` wie das Dashboard auf), Anmeldung: `authorize()` in `src/index.js`.
+Anleitung zur Nutzung: Skill `.claude/skills/gruppenwerk-analytics/SKILL.md`. Der Worker hat einen MCP-Endpunkt: `https://gw-analytics.ksqsebastian.workers.dev/mcp` (OAuth, Anmeldung mit einem Dashboard-Login; Admin sieht alles, Firmen-Login nur die eigene Firma; nur lesend). Als Connector in claude.ai eingetragen, haben ihn alle Sitzungen. Werkzeuge: `firmen_und_websites`, `ueberblick`, `anfragen`, `website_besucher`, `werbung`, `kampagnen_einrichtung`, `google_suche`, `chancen`, `verlauf`, `abfrage`, `daten_aktualisieren` (nur Admin, ruft Google neu ab). Code: `src/mcp.js` (ruft dieselbe `api()` wie das Dashboard auf), Anmeldung: `authorize()` in `src/index.js`.
 
 ## Entwickeln und ausliefern
 
