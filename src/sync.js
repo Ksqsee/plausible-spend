@@ -367,7 +367,7 @@ export function withCompanyAccounts(sites, companies) {
 
 // days: window for spend, queries and GBP. detailDays: window for keyword level tables,
 // which are larger; the scheduled run keeps it short to stay well inside D1 write limits.
-export async function syncAll(env, days = 30, detailDays = days) {
+export async function syncAll(env, days = 30, detailDays = days, onlyCompany = null) {
   if (!env.WINDSOR_API_KEY) {
     const error = 'WINDSOR_API_KEY ist nicht gesetzt'
     await logSync(env, { source: 'windsor', site: '*', error })
@@ -381,6 +381,7 @@ export async function syncAll(env, days = 30, detailDays = days) {
   const sites = withCompanyAccounts(rawSites, (await env.DB.prepare('SELECT id, ads_account, logo_domain FROM companies').all()).results)
   const log = []
   for (const site of sites) {
+    if (onlyCompany && site.company !== onlyCompany) continue
     if (site.ads_account) {
       await run(env, log, 'google_ads', site.domain, () => syncAds(env, site, dateFrom, today))
       if (detailDays > 0) {
@@ -403,7 +404,7 @@ export async function syncAll(env, days = 30, detailDays = days) {
       }
     }
   }
-  const { results: locations } = await env.DB.prepare('SELECT * FROM gbp_locations').all()
+  const { results: locations } = onlyCompany ? { results: [] } : await env.DB.prepare('SELECT * FROM gbp_locations').all()
   for (const location of locations) {
     await run(env, log, 'gbp', location.name, () => syncGbp(env, location, dateFrom, today))
   }

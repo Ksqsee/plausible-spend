@@ -571,7 +571,7 @@ const mcpApi = {
     const row = await env.DB.prepare('SELECT id, username, role, company, disabled FROM users WHERE id = ?').bind(ctx.props && ctx.props.userId).first()
     if (!row || row.disabled) return json({ error: 'login disabled' }, 401)
     const user = { id: row.id, username: row.username, role: row.role, company: row.company }
-    return handleMcp(request, env, user, api)
+    return handleMcp(request, env, user, api, ctx)
   }
 }
 

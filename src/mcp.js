@@ -7,6 +7,7 @@
 import { McpServer, createMcpHandler } from '@modelcontextprotocol/server'
 import { z } from 'zod'
 import { localParts } from './ingest.js'
+import { syncAll } from './sync.js'
 
 const MAX_TEXT = 90000
 
@@ -51,7 +52,7 @@ const READ_PATHS = ['overview', 'timeseries', 'breakdown', 'ads', 'search', 'lea
   'months', 'trends', 'ads-deep', 'gbp', 'insights', 'journey', 'simfunnel', 'before', 'realtime', 'monitor', 'audits', 'audit', 'xray', 'heat',
   'sites-summary', 'tracking', 'sync-log', 'gsc-check']
 
-export async function handleMcp(request, env, user, api) {
+export async function handleMcp(request, env, user, api, ctx) {
   // one dashboard API call, as this user, through the same code the dashboard uses
   const call = async (path, params, method = 'GET') => {
     const url = new URL('https://mcp.internal/api/' + path)
@@ -219,11 +220,11 @@ export async function handleMcp(request, env, user, api) {
 
     server.registerTool('daten_aktualisieren', {
       title: 'Daten neu von Google abrufen',
-      description: 'Nur Admin. Holt Daten sofort neu, statt auf den Abruf alle 6 Stunden zu warten: "einrichtung" = Kampagnen-Einrichtung einer Firma aus Google Ads (Status, Budgets, Keywords …), "zahlen" = Werbe- und Suchzahlen aller Websites der letzten Tage. Ändert nichts in Google Ads.',
+      description: 'Nur Admin. Holt Daten sofort neu, statt auf den Abruf alle 6 Stunden zu warten: "einrichtung" = Kampagnen-Einrichtung einer Firma aus Google Ads (Status, Budgets, Keywords …), wartet auf das Ergebnis; "zahlen" = Werbe- und Suchzahlen einer Firma der letzten Tage (dauert 20 bis 40 Sekunden; für mehrere Firmen nacheinander aufrufen). Ändert nichts in Google Ads.',
       inputSchema: z.object({
         art: z.enum(['einrichtung', 'zahlen']),
-        firma: z.string().max(40).optional().describe('Für einrichtung: Firmen-ID; ohne = alle Firmen (dauert länger)'),
-        tage: z.number().int().min(1).max(30).optional().describe('Für zahlen: wie viele Tage zurück, Standard 3')
+        firma: z.string().max(40).optional().describe('Firmen-ID; ohne = alle Firmen (dauert länger)'),
+        tage: z.number().int().min(1).max(30).optional().describe('Für zahlen: wie viele Tage zurück, Standard 3; 30 füllt Lücken des ganzen Monats')
       }),
       annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true }
     }, tool(async (a) => {
@@ -232,8 +233,15 @@ export async function handleMcp(request, env, user, api) {
         const errors = (Array.isArray(r) ? r : []).filter((x) => x && x.error)
         return errors.length ? fail('Abruf fehlgeschlagen: ' + JSON.stringify(errors)) : text(r, 'Einrichtung neu abgerufen.')
       }
+      if (user.role !== 'admin') return fail('Nur für Admins.')
+      // all sites take minutes, longer than a client waits: one company at a time (about 20 to 40 seconds)
+      if (!a.firma) return fail('Bitte eine Firma angeben (firma). Alle Firmen auf einmal dauert zu lange; dafür nacheinander je Firma aufrufen.')
+      if (!/^[a-z0-9-]{1,40}$/.test(a.firma)) return fail('Unbekannte Firma.')
       const days = a.tage || 3
-      return text(await call('sync', { days, detail: days }, 'POST'), 'Zahlen neu abgerufen.')
+      const log = await syncAll(env, days, days, a.firma)
+      const errors = log.filter((x) => x.error)
+      if (!log.length) return fail('Für diese Firma gibt es nichts abzurufen (kein Konto, keine Search Console).')
+      return text(log.map((x) => ({ quelle: x.source, website: x.site, zeilen: x.rows, fehler: x.error })), errors.length ? 'Neu abgerufen, mit Fehlern:' : 'Neu abgerufen:')
     }))
 
     return server
