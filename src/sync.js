@@ -99,13 +99,15 @@ async function syncSearch(env, site, dateFrom, dateTo) {
   for (const r of rows) {
     const date = toDate(r.date)
     if (!date || !r.query) continue
-    const key = `${date}|${r.query}`
+    // the stored query is cut to 300 characters, so two long queries can become one key
+    const query = String(r.query).slice(0, 300)
+    const key = `${date}|${query}`
     if (seen.has(key)) continue
     seen.add(key)
     statements.push(
       env.DB.prepare(
         'INSERT INTO search_queries (site, date, query, clicks, impressions, position) VALUES (?, ?, ?, ?, ?, ?)'
-      ).bind(site.domain, date, String(r.query).slice(0, 300), num(r.clicks), num(r.impressions), num(r.position))
+      ).bind(site.domain, date, query, num(r.clicks), num(r.impressions), num(r.position))
     )
   }
   await replaceWindow(env.DB, 'search_queries', site.domain, dateFrom, statements)
