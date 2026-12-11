@@ -1,7 +1,7 @@
 name = "gw-analytics"
 main = "src/index.js"
 compatibility_date = "2026-10-01"
-compatibility_flags = ["nodejs_compat"]
+compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
 account_id = "25346b53f111266024f71046763f6aee"
 workers_dev = true
 
@@ -47,3 +47,8 @@ binding = "BROWSER"
 [[kv_namespaces]]
 binding = "SHOTS"
 id = "817ea2d019dd4d4b906a5ca8739ffd05"
+
+# Sign-ins of Claude and other MCP clients (OAuth clients, grants, hashed tokens)
+[[kv_namespaces]]
+binding = "OAUTH_KV"
+id = "5fbef083a4d5496b9ef0decae5d650a1"

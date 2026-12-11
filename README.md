@@ -38,6 +38,10 @@ Visitors are counted like Plausible: a SHA-256 hash of a daily random salt, the 
 
 Only hostnames listed in the `sites` table are accepted, so builder previews (e.g. the Onepage editor) are not counted.
 
+## MCP endpoint (for Claude)
+
+`/mcp` serves the dashboard's numbers to Claude and other MCP clients (read-only, OAuth sign-in with a dashboard login, company logins see only their company). Add `https://gw-analytics.ksqsebastian.workers.dev/mcp` as a custom connector in claude.ai. Code in `src/mcp.js`; OAuth state lives in the `OAUTH_KV` namespace.
+
 ## Setup
 
 ```sh

@@ -121,8 +121,9 @@ async function recordFailure(db, key) {
     .run()
 }
 
-// Returns { user, cookie } on success or { error } with a message that does not reveal which part was wrong.
-export async function login(request, env, username, password) {
+// Checks name and password with the same lockout rules as the login page, without starting a session.
+// Returns { user } on success or { error, status } with a message that does not reveal which part was wrong.
+export async function verifyLogin(request, env, username, password) {
   const db = env.DB
   const name = String(username || '').trim().toLowerCase().slice(0, 64)
   const keys = ['ip:' + (await sha256Hex(clientKey(request))), 'user:' + name]
@@ -138,6 +139,15 @@ export async function login(request, env, username, password) {
     return { error: 'Benutzername oder Passwort ist falsch.', status: 401 }
   }
   await db.prepare('DELETE FROM login_attempts WHERE key IN (?, ?)').bind(...keys).run()
+  return { user }
+}
+
+// Returns { user, cookie } on success or { error } with a message that does not reveal which part was wrong.
+export async function login(request, env, username, password) {
+  const db = env.DB
+  const checked = await verifyLogin(request, env, username, password)
+  if (checked.error) return checked
+  const user = checked.user
   const token = randomHex(32)
   const now = Date.now()
   await db.batch([

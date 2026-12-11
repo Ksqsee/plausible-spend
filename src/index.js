@@ -29,7 +29,9 @@ import { gscCompare } from './gsc.js'
 import { capture, getShot, shotMeta } from './shots.js'
 import { monitorStatus, runMonitor } from './monitor.js'
 import { AUDIT_MAX_AGE, assess, getAudit, listAudits, liveData, refreshOneAudit, runAudit } from './audit.js'
-import { MIN_PASSWORD_LENGTH, checkPassword, currentUser, ensureAdmin, generatePassword, login, logout, setPassword } from './auth.js'
+import { MIN_PASSWORD_LENGTH, checkPassword, currentUser, ensureAdmin, generatePassword, login, logout, setPassword, verifyLogin } from './auth.js'
+import { AuthorizationError, CimdFetchError, OAuthProvider } from '@cloudflare/workers-oauth-provider'
+import { handleMcp } from './mcp.js'
 
 // Headers every dashboard response carries: no framing, no MIME sniffing, no referrer to third parties.
 const BASE_HEADERS = {
@@ -459,7 +461,142 @@ async function checkFindings(env, db, sites) {
   return out
 }
 
-export default {
+// ---------- sign-in for Claude and other MCP clients (OAuth) ----------
+// The page asks for a dashboard login and shows who is asking and where the access goes.
+// A company login grants only its own company's numbers; access is read-only.
+const MCP_SCOPE = 'analytics:read'
+
+function consentHtml(d, handle, error, username) {
+  const e = escapeHtml
+  const who = d.clientDomain ? `<b>${e(d.clientName)}</b> (${e(d.clientDomain)})` : `<b>${e(d.clientName)}</b>`
+  return `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Zugriff erlauben · Gruppenwerk Analytics</title><link rel="icon" type="image/svg+xml" href="/logo.svg?v=3">
+<style>
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/f/inter.woff2) format("woff2"); }
+:root { color-scheme: light; --bg: #fafafb; --card: #fff; --text: #17171f; --text-2: #55556a; --text-3: #8b8b9e; --line: #e4e4eb; --accent: #5266eb; --accent-soft: #eef0fd; --down: #d33f5e; --warn: #b26a00; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --bg: #0d0d12; --card: #15151c; --text: #ececf3; --text-2: #b3b3c4; --text-3: #7c7c90; --line: #2a2a35; --accent: #7b8cff; --accent-soft: #1c2040; --down: #f06783; --warn: #f0a640; } }
+* { box-sizing: border-box; } html, body { margin: 0; }
+body { background: var(--bg); color: var(--text); font: 15px/1.5 Inter, ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; }
+main { width: 100%; max-width: 420px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 28px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; margin-bottom: 22px; } .brand img { width: 28px; height: 28px; border-radius: 8px; }
+h1 { margin: 0 0 8px; font-size: 23px; line-height: 1.25; letter-spacing: -.02em; }
+p { margin: 0 0 14px; color: var(--text-2); }
+ul { margin: 0 0 18px; padding-left: 18px; color: var(--text-2); font-size: 14px; } li { margin: 3px 0; }
+.warn { color: var(--warn); font-weight: 600; }
+form { display: flex; flex-direction: column; gap: 12px; }
+label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; color: var(--text-2); }
+input { font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; }
+input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.row { display: flex; gap: 10px; margin-top: 6px; }
+button { flex: 1; font: 600 15px Inter, sans-serif; border-radius: 10px; padding: 12px; cursor: pointer; border: 1px solid var(--line); background: none; color: var(--text); }
+button.go { background: var(--accent); border-color: var(--accent); color: #fff; }
+.err { padding: 10px 13px; border-radius: 10px; font-size: 14px; color: var(--down); background: color-mix(in srgb, var(--down) 10%, transparent); margin: 0; }
+</style></head><body><main>
+<div class="brand"><img src="/logo.svg?v=3" alt="">Gruppenwerk Analytics</div>
+<h1>${who} möchte deine Zahlen lesen</h1>
+<p>Nach dem Erlauben kann diese App Besucher, Anfragen, Google-Anzeigen und Google-Suche abrufen, mit den Rechten des Logins unten.</p>
+<ul><li>Nur lesen: nichts wird geändert.</li><li>Ein Firmen-Login sieht nur die eigene Firma.</li><li>Der Zugang geht an <b>${e(d.redirectHost)}</b>.</li></ul>
+${d.redirectIsLoopback ? '<p class="warn">Der Zugang geht an ein Programm auf diesem Computer. Nur fortfahren, wenn du die Anmeldung gerade selbst dort gestartet hast.</p>' : ''}
+${d.clientDomain ? '' : '<p style="font-size:13px;color:var(--text-3)">Der Name der App ist von ihr selbst angegeben.</p>'}
+<form method="post" action="/authorize" autocomplete="on">
+${error ? `<p class="err" role="alert">${e(error)}</p>` : ''}
+<input type="hidden" name="handle" value="${e(handle)}">
+<label>Benutzername<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="64" value="${e(username || '')}" ${username ? '' : 'autofocus'}></label>
+<label>Passwort<input name="password" type="password" autocomplete="current-password" maxlength="200" ${username ? 'autofocus' : ''}></label>
+<div class="row"><button type="submit" name="decision" value="deny" formnovalidate>Ablehnen</button><button class="go" type="submit" name="decision" value="approve">Erlauben</button></div>
+</form></main></body></html>`
+}
+
+function consentResponse(html, headers, status = 200) {
+  const h = new Headers(headers || {})
+  h.set('Content-Type', 'text/html; charset=utf-8')
+  h.set('Cache-Control', 'no-store')
+  h.set('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'")
+  for (const [k, v] of Object.entries(BASE_HEADERS)) if (!h.has(k)) h.set(k, v)
+  return new Response(html, { status, headers: h })
+}
+
+async function authorize(request, env, url) {
+  const oauth = env.OAUTH_PROVIDER
+  try {
+    if (request.method === 'GET') {
+      const req = await oauth.parseAuthRequest(request)
+      const details = await oauth.describeConsent(req)
+      const consent = await oauth.beginConsent(req)
+      // what the page showed, so a mistyped password can show it again with the same handle
+      await env.OAUTH_KV.put('gw-consent:' + consent.handle, JSON.stringify(details), { expirationTtl: 900 })
+      return consentResponse(consentHtml(details, consent.handle), consent.headers)
+    }
+    if (request.method !== 'POST') return new Response('Method not allowed', { status: 405 })
+    if (!sameOrigin(request, url)) return new Response('Anmeldung nur über diese Seite möglich.', { status: 403 })
+    const form = await request.formData()
+    const handle = String(form.get('handle') || '').slice(0, 300)
+    if (form.get('decision') !== 'approve') {
+      const denied = await oauth.denyConsent(request, handle)
+      return new Response(null, { status: 302, headers: denied.headers })
+    }
+    const username = String(form.get('username') || '')
+    const checked = await verifyLogin(request, env, username, form.get('password'))
+    if (checked.error) {
+      const details = JSON.parse((await env.OAUTH_KV.get('gw-consent:' + handle)) || 'null')
+      if (!details) return new Response('Die Seite ist abgelaufen. Bitte die Anmeldung in der App neu starten.', { status: 400, headers: { 'Content-Type': 'text/plain; charset=utf-8' } })
+      return consentResponse(consentHtml(details, handle, checked.error, username.slice(0, 64)), null, checked.status)
+    }
+    const user = checked.user
+    const approved = await oauth.approveConsent(request, handle, { scope: [MCP_SCOPE] })
+    await env.OAUTH_KV.delete('gw-consent:' + handle)
+    const { redirectTo } = await oauth.completeAuthorization({
+      request: approved.request,
+      userId: String(user.id),
+      metadata: { username: user.username },
+      scope: [MCP_SCOPE],
+      props: { userId: user.id }
+    })
+    approved.headers.set('Location', redirectTo)
+    return new Response(null, { status: 302, headers: approved.headers })
+  } catch (error) {
+    if (error instanceof AuthorizationError && error.redirectTo) return Response.redirect(error.redirectTo, 302)
+    if (error instanceof AuthorizationError || error instanceof CimdFetchError) {
+      const message = error instanceof AuthorizationError ? error.description || 'Ungültige Anfrage.' : 'Diese App konnte nicht geprüft werden.'
+      return new Response(message + ' Bitte die Anmeldung in der App neu starten.', { status: 400, headers: { 'Content-Type': 'text/plain; charset=utf-8', ...BASE_HEADERS } })
+    }
+    throw error
+  }
+}
+
+// /mcp with a valid token: the user is read fresh, so a disabled login loses access at once
+const mcpApi = {
+  async fetch(request, env, ctx) {
+    if (!ctx.auth || !ctx.auth.scope || !ctx.auth.scope.includes(MCP_SCOPE)) return json({ error: 'insufficient_scope' }, 403)
+    const row = await env.DB.prepare('SELECT id, username, role, company, disabled FROM users WHERE id = ?').bind(ctx.props && ctx.props.userId).first()
+    if (!row || row.disabled) return json({ error: 'login disabled' }, 401)
+    const user = { id: row.id, username: row.username, role: row.role, company: row.company }
+    return handleMcp(request, env, user, api)
+  }
+}
+
+const providers = new Map()
+function oauthProvider(origin) {
+  if (!providers.has(origin)) {
+    providers.set(origin, new OAuthProvider({
+      apiRoute: '/mcp',
+      apiHandler: mcpApi,
+      defaultHandler: app,
+      authorizeEndpoint: '/authorize',
+      tokenEndpoint: '/oauth/token',
+      clientRegistrationEndpoint: '/oauth/register',
+      clientIdMetadataDocumentEnabled: true,
+      scopesSupported: [MCP_SCOPE],
+      requiredScopes: [MCP_SCOPE],
+      resourceMetadata: { resource: origin + '/mcp', authorization_servers: [origin], resource_name: 'Gruppenwerk Analytics' },
+      // a grant lives while it is used and ends after 60 days without use
+      refreshTokenIdleTTL: 60 * 86400
+    }))
+  }
+  return providers.get(origin)
+}
+
+const app = {
   async fetch(request, env) {
     const url = new URL(request.url)
 
@@ -530,6 +667,7 @@ export default {
       if (result.error) return loginPage(result.error, username.slice(0, 64), result.status)
       return new Response(null, { status: 303, headers: { Location: '/', 'Set-Cookie': result.cookie, 'Cache-Control': 'no-store' } })
     }
+    if (url.pathname === '/authorize') return authorize(request, env, url)
     if (url.pathname === '/logout') {
       if (request.method !== 'POST' || !sameOrigin(request, url)) return new Response('Method not allowed', { status: 405 })
       return new Response(null, { status: 303, headers: { Location: '/login', 'Set-Cookie': await logout(request, env), 'Cache-Control': 'no-store' } })
@@ -554,6 +692,12 @@ export default {
       return page(dashboardHtml)
     }
     return new Response('Not found', { status: 404, headers: BASE_HEADERS })
+  }
+}
+
+export default {
+  fetch(request, env, ctx) {
+    return oauthProvider(new URL(request.url).origin).fetch(request, env, ctx)
   },
 
   async scheduled(event, env, ctx) {
